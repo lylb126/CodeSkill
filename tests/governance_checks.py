@@ -36,7 +36,7 @@ class Governance(unittest.TestCase):
         cases = json.loads((ROOT/"tests/routing-cases.json").read_text())
         for name in ("backend-only","ui-border-only","ui-spacing-only"):
             self.assertNotIn("codeskill-workflow", " ".join(cases[name]))
-        self.assertIn("L3/L4、安装/升级、跨会话、发布：必读", CANON)
+        self.assertIn("L3/L4、安装/升级、跨会话、发布、整页优化：必读", CANON)
         self.assertIn("L0 UI、用户任务与决策语义均不变", CANON)
 
     def test_install_preserves_existing_rules(self):
@@ -136,7 +136,7 @@ class Governance(unittest.TestCase):
     def test_cli_release_exit_distinguishes_partial(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"scope.json"
-            self.d["release"]["included"].pop()
+            self.d["release"]["changes"].pop(self.d["release"]["included"].pop())
             self.d["release"]["acceptance"].pop()
             self.d["release"]["excluded"]=[{"target":"page-b","reason":"deferred","approval":"explicit decision"}]
             p.write_text(json.dumps(self.d))
@@ -183,12 +183,12 @@ class Governance(unittest.TestCase):
         self.assertEqual(self.status("merge"),"BLOCKED")
 
     def test_release_silent_omission(self):
-        self.d["release"]["included"].pop()
+        self.d["release"]["changes"].pop(self.d["release"]["included"].pop())
         self.d["release"]["acceptance"].pop()
         self.assertEqual(self.status(),"BLOCKED")
 
     def test_partial_requires_approval_and_no_full_pass(self):
-        self.d["release"]["included"].pop()
+        self.d["release"]["changes"].pop(self.d["release"]["included"].pop())
         self.d["release"]["acceptance"].pop()
         self.d["release"]["excluded"]=[{"target":"page-b","reason":"deferred"}]
         self.assertEqual(self.status(),"BLOCKED")
@@ -217,9 +217,10 @@ class Governance(unittest.TestCase):
 
     def test_local_no_accidental_global_scope(self):
         self.d["level"]=1
+        del self.d["cross_entry"]
         self.d["inventory"][1]={"id":"page-b","impact":"unaffected","evidence":"isolated border no shared token"}
         self.d["assignments"].pop();self.d["reports"].pop()
-        self.d["release"]["included"].pop();self.d["release"]["acceptance"].pop()
+        self.d["release"]["changes"].pop(self.d["release"]["included"].pop());self.d["release"]["acceptance"].pop();self.d["release"]["capabilities"]=[]
         self.assertEqual(self.status(),"PASS")
 
 

@@ -101,6 +101,9 @@ def install_check(project, cwd, source=ROOT):
             'errors': errors, 'notes': notes + ['Inspect applicable instructions and fresh-session evidence; static checks cannot establish activation.']}
 
 
+WHOLE_CHECKS = {"full-viewport", "brand", "semantic", "overlay-open", "failure-state"}
+
+
 def check_delivery(d, stage):
     errors = []
     def require(condition, msg):
@@ -135,7 +138,7 @@ def check_delivery(d, stage):
     require(type(d.get('level')) is int and 0 <= d['level'] <= 4, 'invalid change level')
     inventory = objects(d.get('inventory'), 'id', 'inventory')
     require(bool(inventory), 'empty inventory')
-    affected, required = set(), {}
+    affected, required, whole, business, critical = set(), {}, set(), set(), set()
     for k, item in inventory.items():
         require(nonempty(item.get('evidence')), f'{k}: missing impact evidence')
         state = item.get('impact')
@@ -150,9 +153,54 @@ def check_delivery(d, stage):
         require(type(item.get('critical')) is bool, f'{k}: explicit critical flag required')
         required[k] = set().union(*(EFFECTS.get(e, set()) for e in effects))
         if item.get('critical') is True:
+            critical.add(k)
             required[k].update(('critical-positive', 'critical-negative'))
+        if effects & {'task', 'semantic', 'functional'}:
+            business.add(k)
+        if 'visual' in effects:
+            require(item.get('visual_scope') in ('local', 'whole') and nonempty(item.get('scope_evidence')), f'{k}: visual scope/impact evidence required')
+            if item.get('visual_scope') == 'whole':
+                whole.add(k)
+                vp=item.get('review_viewport')
+                require(nonempty(item.get('route')) and isinstance(vp,list) and len(vp)==2 and all(type(x) is int and x>0 for x in vp), f'{k}: freeze review route/viewport')
+                required[k].update(WHOLE_CHECKS)
         required[k].update(strings(item.get('extra_checks', []), f'{k}: extra_checks'))
     require(bool(affected), 'no affected target: ordinary no-op uses no delivery ledger')
+    # Same-data cross-entry assertions are declared before work, not retrofitted after a failed result.
+    cross = d.get('cross_entry')
+    cases = {}
+    if (type(d.get('level')) is int and d['level'] >= 3 and business and len(affected) > 1) or cross is not None:
+        if not isinstance(cross, dict):
+            errors.append('cross-entry applicability not assessed')
+        elif cross.get('applicability') == 'none':
+            require(nonempty(cross.get('reason')) and not cross.get('cases'), 'no cross-entry relationship requires independent reason')
+        elif cross.get('applicability') == 'related':
+            cases = objects(cross.get('cases'), 'id', 'cross-entry cases')
+            require(bool(cases), 'related cross-entry cases required')
+            covered = {}
+            for cid, case in cases.items():
+                require(nonempty(case.get('dataset')) and nonempty(case.get('source')), f'{cid}: frozen dataset/source required')
+                kind = case.get('kind')
+                require(kind in ('positive','negative'), f'{cid}: case kind required')
+                targets = case.get('expected')
+                if not isinstance(targets, dict) or len(targets) < 2:
+                    errors.append(f'{cid}: at least two related entries required')
+                    continue
+                require(set(targets) <= affected, f'{cid}: unexpected entry')
+                for target, expected in targets.items():
+                    if not isinstance(expected, dict) or 'object_ids' not in expected:
+                        errors.append(f'{cid}/{target}: stable object IDs required')
+                        continue
+                    strings(expected['object_ids'], f'{cid}/{target}: object_ids')
+                    require(len(expected) > 1, f'{cid}/{target}: state/action assertion beyond identity required')
+                    covered.setdefault(target,set()).add(kind)
+            independent = cross.get('independent', {})
+            require(isinstance(independent,dict) and set(independent) <= business-set(covered) and all(nonempty(v) for v in independent.values()), 'unrelated business consumers require evidence')
+            require(business <= set(covered) | (set(independent) if isinstance(independent,dict) else set()), 'related business consumers absent from journey cases')
+            for target in critical & set(covered):
+                require({'positive','negative'} <= covered[target], f'{target}: cross-entry critical positive/negative cases required')
+        else:
+            errors.append('cross-entry applicability must be related or none')
     assignments = objects(d.get('assignments'), 'target', 'assignments')
     require(set(assignments) == affected, f'assignment coverage: missing {sorted(affected-set(assignments))}, unexpected {sorted(set(assignments)-affected)}')
     for k, item in assignments.items():
@@ -164,7 +212,7 @@ def check_delivery(d, stage):
     included = affected
     partial = False
     release = d.get('release')
-    if stage == 'release':
+    if stage in ('audit', 'release', 'delivered'):
         if not isinstance(release, dict):
             errors.append('missing release record')
             release = {}
@@ -183,8 +231,86 @@ def check_delivery(d, stage):
             checks = objects(entry.get('checks'), 'name', f'{k}: checks')
             require(required.get(k, set()) <= set(checks), f'{k}: missing checks {sorted(required.get(k,set())-set(checks))}')
             for name, check in checks.items():
-                require(check.get('status') == 'passed' and nonempty(check.get('evidence')), f'{k}/{name}: not verified as passed')
+                na = (k in whole and name in {'overlay-open','failure-state'} and check.get('status') == 'not_applicable')
+                require((check.get('status') == 'passed' or (na and nonempty(check.get('reason')))) and nonempty(check.get('evidence')), f'{k}/{name}: not verified as passed or reasoned N/A')
                 require(check.get('revision') == release.get('revision'), f'{k}/{name}: stale candidate evidence')
+                if k in whole and name in {'full-viewport','overlay-open','failure-state'} and not na:
+                    vp = check.get('viewport')
+                    require(nonempty(check.get('route')) and nonempty(check.get('state')) and isinstance(vp,list) and len(vp)==2 and all(type(x) is int and x>0 for x in vp), f'{k}/{name}: actual route, viewport and state required')
+                    require(check.get('route')==inventory.get(k,{}).get('route') and vp==inventory.get(k,{}).get('review_viewport'), f'{k}/{name}: wrong page or viewport for frozen evidence')
+        expected_results = {}
+        for cid, case in cases.items():
+            targets = case.get('expected')
+            if not isinstance(targets,dict):
+                continue
+            case_targets = set(targets)
+            if not case_targets & included:
+                continue
+            require(case_targets <= included, f'{cid}: related entries split across partial release; re-plan with compatibility evidence')
+            for target in sorted(case_targets & included):
+                expected_results[cid,target] = (case.get('dataset'), targets[target])
+        found = {}
+        if cases:
+            values = release.get('journey_results')
+            if not isinstance(values,list):
+                errors.append('journey results required')
+                values=[]
+            for item in values:
+                if not isinstance(item,dict) or not nonempty(item.get('case')) or not nonempty(item.get('target')):
+                    errors.append('invalid journey result')
+                    continue
+                key = (item['case'],item['target'])
+                require(key not in found, f'{key}: duplicate journey result')
+                found[key]=item
+            require(set(found)==set(expected_results), 'cross-entry observation coverage mismatch')
+            for key,(dataset,expected) in expected_results.items():
+                item=found.get(key,{})
+                require(item.get('dataset')==dataset and item.get('revision')==release.get('revision') and nonempty(item.get('evidence')), f'{key}: dataset/candidate/evidence mismatch')
+                require(json.dumps(item.get('actual'),sort_keys=True,ensure_ascii=False)==json.dumps(expected,sort_keys=True,ensure_ascii=False), f'{key}: identity/state/action result differs from frozen expectation')
+        if stage != 'audit':
+            changes = release.get('changes')
+            require(isinstance(changes,dict) and set(changes)==included and all(nonempty(v) for v in changes.values()), 'user-visible change summary must match included scope')
+            components = objects(release.get('components'), 'name', 'release components')
+            require(bool(components), 'artifact/component boundary required')
+            for name,c in components.items():
+                require(c.get('status') in ('changed','unchanged','unknown') and nonempty(c.get('evidence')), f'{name}: version boundary and evidence needed')
+                if c.get('status') != 'unknown':
+                    require(nonempty(c.get('version')), f'{name}: candidate version required')
+                else:
+                    partial=True
+                    require(c.get('version') is None, f'{name}: unknown version must be null')
+            caps=objects(release.get('capabilities'), 'id', 'release capabilities')
+            require(not (business & included) or bool(caps), 'affected business capabilities must be declared')
+            for cid,c in caps.items():
+                deps=strings(c.get('components'), f'{cid}: capability dependencies')
+                require(bool(deps) and deps<=set(components), f'{cid}: invalid dependency boundary')
+                require(nonempty(c.get('description')), f'{cid}: capability description required')
+            if stage == 'delivered':
+                deployed=d.get('deployment')
+                if not isinstance(deployed,dict):
+                    errors.append('deployment record missing')
+                    deployed={}
+                require(deployed.get('revision')==release.get('revision') and nonempty(deployed.get('evidence')), 'actual deployment evidence/revision required')
+                require(strings(deployed.get('included'), 'deployed scope')==included, 'actual deployment scope differs from release scope')
+                deployed_components=objects(deployed.get('components'), 'name', 'deployed components')
+                require(set(deployed_components)==set(components), 'component deployment coverage mismatch')
+                for name,c in deployed_components.items():
+                    status=c.get('status')
+                    require(status in ('verified','unverified') and nonempty(c.get('evidence')), f'{name}: deployment verification evidence/status required')
+                    if status=='verified':
+                        require(nonempty(c.get('version')) and c.get('version')==components.get(name,{}).get('version'), f'{name}: deployed version differs from candidate boundary')
+                    else:
+                        partial=True
+                deployed_caps=objects(deployed.get('capabilities'), 'id', 'deployed capabilities')
+                require(set(deployed_caps)==set(caps), 'capability verification coverage mismatch')
+                for cid,c in deployed_caps.items():
+                    status=c.get('status')
+                    require(status in ('verified','unverified') and nonempty(c.get('evidence')), f'{cid}: actual outcome evidence or unverified reason required')
+                    if status=='verified':
+                        deps=caps.get(cid,{}).get('components',[])
+                        require(isinstance(deps,list) and all(isinstance(name,str) and deployed_components.get(name,{}).get('status')=='verified' for name in deps), f'{cid}: capability cannot be verified with unverified component')
+                    else:
+                        partial=True
     require(included <= set(reports), f'missing work reports: {sorted(included-set(reports))}')
     for k in included & set(reports):
         item = reports[k]
@@ -265,7 +391,7 @@ def main():
     a.add_argument('--mode', choices=('shared', 'local', 'backend'), required=True)
     a = sub.add_parser('delivery')
     a.add_argument('manifest', type=Path)
-    a.add_argument('--stage', choices=('plan', 'merge', 'release'), required=True)
+    a.add_argument('--stage', choices=('plan', 'merge', 'audit', 'release', 'delivered'), required=True)
     a = p.parse_args()
     try:
         if a.cmd == 'routing':
