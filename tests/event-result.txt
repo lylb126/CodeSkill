@@ -1,0 +1,6 @@
+data correct destination: add-member
+data negative detected: wrong-task
+space correct destination: task-next
+space negative detected: wrong-task
+learn correct destination: AP03-confirm-v1
+learn negative detected: wrong-task

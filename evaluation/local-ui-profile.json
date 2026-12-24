@@ -1,0 +1,7 @@
+{
+ "id":"local-visual-fix",
+ "description":"明确的局部视觉修复（例如批准的弹层边框），只评受影响的组件、任务不变、同类尺寸、真实状态、范围与写回。",
+ "applicable":["B1","X4","U2","S2","I1","I2","G1","G2","G3"],
+ "excluded":{"B2":"不改变业务边界或状态","X1":"不改变入口与导航","X2":"不改变任务路径","X3":"不改变反馈或恢复路径","U1":"不改变布局与主次","U3":"保持现有方向，只恢复批准的局部样式","S1":"不改变业务文案、指标或状态信号"},
+ "gates":{"critical-task":"required","truth-safety":"required","scope-approval":"required","critical-access-regression":"required","evidence-integrity":"required"}
+}

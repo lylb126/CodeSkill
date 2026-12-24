@@ -1,0 +1,83 @@
+{
+  "kind": "deterministic-regression-not-live-model-output",
+  "stage": "all",
+  "steps": [
+    {
+      "step": "static_checks-tests",
+      "passed": true,
+      "seconds": 0.38
+    },
+    {
+      "step": "iteration_policy-tests",
+      "passed": true,
+      "seconds": 0.24
+    },
+    {
+      "step": "optimization_policy-tests",
+      "passed": true,
+      "seconds": 0.17
+    },
+    {
+      "step": "tests-evaluation",
+      "passed": true,
+      "seconds": 0.25
+    },
+    {
+      "step": "tests_v11-evaluation",
+      "passed": true,
+      "seconds": 0.26
+    },
+    {
+      "step": "fixture-events",
+      "passed": true,
+      "seconds": 0.22
+    },
+    {
+      "step": "benchmark-gate-self-test",
+      "passed": true,
+      "seconds": 0.29
+    },
+    {
+      "step": "benchmark-dry-run",
+      "passed": true,
+      "seconds": 0.13
+    },
+    {
+      "step": "file-token-estimate",
+      "passed": true,
+      "seconds": 20.79
+    },
+    {
+      "step": "browser_checks",
+      "passed": true,
+      "seconds": 9.02
+    },
+    {
+      "step": "optimization_browser",
+      "passed": true,
+      "seconds": 4.59
+    },
+    {
+      "step": "semantics_browser",
+      "passed": true,
+      "seconds": 8.02
+    },
+    {
+      "step": "inheritance-oracle",
+      "passed": true,
+      "seconds": 6.44
+    },
+    {
+      "step": "v51-mock-gate",
+      "passed": true,
+      "seconds": 48.88
+    }
+  ],
+  "passed": true,
+  "live_model": "not_run",
+  "quality_score": null,
+  "usage": null,
+  "environment": "local Linux / Chromium 158.0.8127.0; GitHub runner not yet verified",
+  "date": "2026-12-24",
+  "note": "Four V5.1 axe groups report no selected-rule violations; incomplete contrast is not comprehensive accessibility acceptance. Live model not run."
+}

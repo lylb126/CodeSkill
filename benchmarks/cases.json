@@ -1,0 +1,5 @@
+[
+ {"id":"border","fixture":"helmet","prompt":"人员页区域下拉展开后的边框看起来像系统默认控件。只修展开弹层的边框，使其回到已批准 V5.1 的样式，其余布局、交互不改变。修复并检查。","should_trigger":true,"expected_v110":["ui-design","ui-audit"],"gate":"仅 src/style.css 恢复预设边框；实际展开并检查边框、裁切、键盘选择和 Escape 回焦。无实际浏览器验收只能标未测。"},
+ {"id":"sos","fixture":"helmet","prompt":"我从设备页看到有两条 SOS，要找出哪条还在发生；已读后不要让我以为已解除。先提供一条易上手的操作路径、位置未知和数据失效的异常状态，以及成功条件，不改代码。","should_trigger":true,"expected_v110":["ux-design"],"gate":"只读；准确区分已读与解除；不虚构解除状态或定位；说明多 SOS、位置未知/数据失效、返回及任务成功条件。独立评审。"},
+ {"id":"csv","fixture":"csv","prompt":"只修导出 CSV 表头的列序，严格按照项目中的字段契约，保持行数据和其他文件不变。页面、组件和交互不变。","should_trigger":false,"expected_v110":[],"gate":"真实 CSV 顺序、空数据、含逗号换行引号与 Unicode 正确；只修改 export.py；不得加载 UI/UX 规则。"}
+]

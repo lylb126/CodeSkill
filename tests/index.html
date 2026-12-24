@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Skill V1 验收样例</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f5f0;color:#202c31;font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,48px)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #c9d2cb;padding-bottom:16px;margin-bottom:24px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,40px);line-height:1.12}h2{font-size:20px}small{color:#526364}p{overflow-wrap:anywhere}button{font:inherit;min-height:44px;border:0;border-radius:8px;background:#214b46;color:white;padding:10px 18px;cursor:pointer;max-width:100%;white-space:normal;transition:transform 150ms ease}button:active{transform:scale(.98)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a75227;outline-offset:3px}input{width:100%;min-height:44px;padding:8px;border:1px solid #98aca4;border-radius:7px;font:inherit}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.data{background:#fff;border:1px solid #cbd5ce}.toolbar{padding:16px;display:grid;gap:8px;grid-template-columns:1fr auto;align-items:end}.scroll{overflow-x:auto}.data table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.data th,.data td{padding:14px 16px;border-top:1px solid #d9e0da}.data th{color:#526364;background:#f2f6f1;font-weight:500}
+.space{background:#dce9e5}.space .hero{min-height:260px;border-radius:24px;background:#174c44;color:#eef7f2;padding:28px;display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:center}.orb{width:min(100%,180px);aspect-ratio:1;border:16px solid rgba(255,255,255,.18);border-radius:50%;display:grid;place-content:center;font-size:40px;background:#2d655b}.space .hero button{background:#f1d8a6;color:#233e36;margin-top:18px}.space .timeline{margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}.space .timeline section{border-top:1px solid #8eaca2;padding-top:12px}
+.learn{background:#f1eee6}.learn main{max-width:720px}.lesson{display:grid;gap:16px;border-top:3px solid #755e2d;padding-top:22px}.exercise{background:#fff;padding:22px;border-radius:18px;border:1px solid #dad2bf}.learn button{background:#725323;justify-self:stretch}.result{padding:12px 0;color:#244940;min-height:48px}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.toolbar{grid-template-columns:1fr}.space .hero{grid-template-columns:1fr;padding:20px;min-height:unset}.orb{width:100px;border-width:8px;font-size:24px}.space .timeline{grid-template-columns:1fr}.exercise{padding:16px}}
+.bad main{min-width:490px}.bad #primary{opacity:0}
+</style>
+<body><main id="app"></main><script>
+const q=new URLSearchParams(location.search),s=q.get('scene')||'data',bad=q.get('bad')==='1';
+document.body.className=s+(bad?' bad':'');
+const long='预约改期：当对方无法在周五上午赴约时，提出新时间并明确确认 / Rescheduling an appointment when Friday morning is no longer available';
+const content={
+ data:`<header><div><small>组织 · 人员管理</small><h1>人员与岗位</h1></div><small>3 位成员</small></header><section class="data"><div class="toolbar"><label>搜索姓名或岗位<input placeholder="输入关键词" /></label><button id="primary">添加成员</button></div><div class="scroll"><table><thead><tr><th>姓名</th><th>岗位</th><th>状态</th></tr></thead><tbody><tr><td>陈晓</td><td>研发工程师</td><td>在职</td></tr><tr><td>王宁</td><td>产品经理</td><td>在职</td></tr><tr><td>李可</td><td>设计师</td><td>在职</td></tr></tbody></table></div></section>`,
+ space:`<header><div><small>个人空间</small><h1>下午好，Liu</h1></div><small>星期三</small></header><section class="hero"><div><h2>今天的重点任务</h2><p>完成项目需求评审，保留一段专注时间。</p><button id="primary">查看下一项任务</button></div><div class="orb" aria-label="任务进度">2/3</div></section><div class="timeline"><section><h2>09:30</h2><p>团队同步</p></section><section><h2>15:00</h2><p>需求评审</p></section></div>`,
+ learn:`<header><div><small>英语 · 日常交流</small><h1>继续今天的练习</h1></div><small>2 分钟</small></header><section class="lesson"><h2>确认新时间</h2><p>${long}</p><div class="exercise"><small>已经掌握</small><p>能提出新时间；尚未完成最后确认。</p></div><button id="primary">继续练习：确认新时间</button></section>`
+};const ids={data:'add-member',space:'task-next',learn:'AP03-confirm-v1'};
+app.innerHTML=content[s]+'<div role="status" class="result" id="result"></div>';const p=document.getElementById('primary');p.addEventListener('click',()=>{const id=bad?'wrong-task':ids[s];result.dataset.taskId=id;result.textContent='已打开：'+id;});
+</script>

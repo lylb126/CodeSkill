@@ -1,0 +1,34 @@
+[
+  {
+    "contract": "A",
+    "implementation": "A",
+    "height": 44,
+    "filter_after_retry": "SOS",
+    "layout_pass": true,
+    "behavior_pass": true
+  },
+  {
+    "contract": "A",
+    "implementation": "B",
+    "height": 60,
+    "filter_after_retry": "全部",
+    "layout_pass": false,
+    "behavior_pass": false
+  },
+  {
+    "contract": "B",
+    "implementation": "A",
+    "height": 44,
+    "filter_after_retry": "SOS",
+    "layout_pass": false,
+    "behavior_pass": false
+  },
+  {
+    "contract": "B",
+    "implementation": "B",
+    "height": 60,
+    "filter_after_retry": "全部",
+    "layout_pass": true,
+    "behavior_pass": true
+  }
+]

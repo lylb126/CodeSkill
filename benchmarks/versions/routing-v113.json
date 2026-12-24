@@ -1,0 +1,157 @@
+{
+  "backend-only": [],
+  "ui-border-only": [
+    "ui-design/SKILL.md",
+    "ui-design/references/visual.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md"
+  ],
+  "ui-extract-system": [
+    "ui-design-system/SKILL.md",
+    "ui-design-system/references/schema.md"
+  ],
+  "ui-spacing-only": [
+    "ui-design/SKILL.md",
+    "ui-design/references/spacing.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md"
+  ],
+  "ui-imagery-only": [
+    "ui-design/SKILL.md",
+    "ui-design/references/imagery.md",
+    "ui-design/references/visual.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md"
+  ],
+  "ui-component-contract": [
+    "ui-design-system/SKILL.md",
+    "ui-design-system/references/schema.md",
+    "ui-design-system/references/component-contract.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/interaction.md"
+  ],
+  "ux-only": [
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "ux-research": [
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md",
+    "ux-design/references/ux-dimensions.md",
+    "ux-design/references/research-methods.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "ui-audit-only": [
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md",
+    "ui-audit/references/interaction.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "ui-new-page-reuse": [
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-design/SKILL.md",
+    "ui-design/references/spacing.md",
+    "ui-design/references/imagery.md",
+    "ui-design/references/inspiration.md",
+    "ui-design/references/layout.md",
+    "ui-design/references/visual.md",
+    "ui-design/references/interaction.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md",
+    "ui-audit/references/interaction.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "ui-new-page-unvalidated-controls": [
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-design/SKILL.md",
+    "ui-design/references/spacing.md",
+    "ui-design/references/imagery.md",
+    "ui-design/references/inspiration.md",
+    "ui-design/references/layout.md",
+    "ui-design/references/visual.md",
+    "ui-design/references/interaction.md",
+    "ui-design-system/SKILL.md",
+    "ui-design-system/references/schema.md",
+    "ui-design-system/references/component-contract.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md",
+    "ui-audit/references/interaction.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "ui-approved-design-standard-controls": [
+    "ui-design/references/iteration.md",
+    "ui-design/SKILL.md",
+    "ui-design/references/layout.md",
+    "ui-design/references/visual.md",
+    "ui-design/references/interaction.md",
+    "ui-design/references/spacing.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md",
+    "ui-audit/references/interaction.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "iter-page-task": [
+    "ui-design/references/iteration.md",
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-design/SKILL.md",
+    "ui-design/references/interaction.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/interaction.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "iter-cross-page-task": [
+    "ui-design/references/iteration.md",
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-design/SKILL.md",
+    "ui-design/references/interaction.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/interaction.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "iter-shared-visual": [
+    "ui-design/references/iteration.md",
+    "ui-design-system/SKILL.md",
+    "ui-design-system/references/component-contract.md",
+    "ui-design/SKILL.md",
+    "ui-design/references/visual.md",
+    "ui-audit/SKILL.md",
+    "ui-audit/references/visual.md",
+    "ui-audit/references/interaction.md"
+  ],
+  "ui-optimize-open-scope": [
+    "ui-audit/SKILL.md",
+    "ui-audit/references/optimization.md",
+    "ui-audit/references/visual.md",
+    "ui-audit/references/interaction.md",
+    "ux-design/references/ux-dimensions.md",
+    "ui-design/references/iteration.md",
+    "ui-audit/references/semantics.md"
+  ],
+  "ui-optimize-visual-material": [
+    "ui-audit/SKILL.md",
+    "ui-audit/references/optimization.md",
+    "ui-audit/references/visual.md",
+    "ui-design/references/imagery.md",
+    "ui-design/references/spacing.md",
+    "ui-design/references/iteration.md"
+  ],
+  "ui-semantic-only": [
+    "ui-audit/SKILL.md",
+    "ui-audit/references/semantics.md",
+    "ui-audit/references/interaction.md",
+    "ui-design/references/iteration.md",
+    "ux-design/SKILL.md",
+    "ux-design/references/task-flow.md"
+  ]
+}

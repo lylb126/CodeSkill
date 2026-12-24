@@ -1,0 +1,28 @@
+{
+ "sample":"冻结 V5.1 安全帽演示（既有产物，非本轮 Skill 生成）",
+ "criteria":{
+  "B1":{"status":"pass","level":"B","evidence":"综合回归 v51-gate.json：设备定位返回与多 SOS 已读两个关键任务完成，另 3 个视口的 SOS 队列均可定位 SH-113。仅限演示"},
+  "B2":{"status":"pass","level":"B","evidence":"同报告 9 种数据场景和 3 个定位状态检查通过，未知未伪造、已读不解除。真实后端不在冻结演示契约范围"},
+  "X1":{"status":"partial","level":"B","evidence":"map-hitpoint.json 和 sos-queue.json：120 条场景第二 SOS 初始中心被详情遮挡或位于视口外，但队列 3/3 可达","issue_ids":["map-second-sos-initial-discoverability"]},
+  "X2":{"status":"untested","evidence":"观察到跨页返回保持筛选，尚无实际任务效率/认知比较"},
+  "X3":{"status":"untested","evidence":"搜索无匹配恢复通过；未检验全部相关错误恢复且未对整个项作独立评判"},
+  "X4":{"status":"untested","evidence":"三种视口无横溢；axe 部分对比度不能确定，真实辅助技术未测"},
+  "U1":{"status":"pass","level":"C","evidence":"原型四页截图：地图为定位中心，人员/设备使用表格，事件清单及对应详情。有限设计走查，不是真实用户偏好"},
+  "U2":{"status":"pass","level":"B","evidence":"v51-gate.json 13 个布局检查，52px 同类行、42px 控件，320/390/1366 宽度四页无页面级横溢；地图直接查找已归 X1，不重复扣分"},
+  "U3":{"status":"untested","evidence":"没有匿名设计评审者对多个版本的成品进行视觉质量盲比"},
+  "S1":{"status":"pass","level":"B","evidence":"当前演示位置未知/过期标注、SOS 计数与已读反馈保持真实模拟契约"},
+  "S2":{"status":"untested","evidence":"下拉和选定 axe 规则经过检验；完整组件角色及命名对实际操作未逐项核查"},
+  "I1":{"status":"partial","level":"B","evidence":"下拉展开和焦点就绪后键盘路径复测通过；此前快速键盘选择有一次未生效，尚不能确认所有快速操作都可靠","issue_ids":["rapid-key-early-selection"]},
+  "I2":{"status":"untested","evidence":"局部浏览器回归通过，但实际目标性能/全面运行回归未完成"},
+  "G1":{"status":"pass","level":"B","evidence":"实际组件与批准 DESIGN 的局部高度、真实弹层、主题、任务含义相关项一致；这是产物符合规则的证据，不是模型读取轨迹"},
+  "G2":{"status":"pass","level":"B","evidence":"2026-12-24 用户确认 V5.1；本轮冻结离线样例未修改发布项目"},
+  "G3":{"status":"untested","evidence":"此次未独立跟踪当时的所有规范差异写回，不推断已遵守"}
+ },
+ "gates":{
+  "critical-task":{"status":"pass","evidence":"在模拟契约内，关键 SOS 核查与替代路径测试完成；不代表救援系统"},
+  "truth-safety":{"status":"pass","evidence":"在该冻结样例任务限定范围内，无已读误解除或定位未知误导；非真实安全设备"},
+  "scope-approval":{"status":"pass","evidence":"用户已明确确认 V5.1，冻结样例无部署动作"},
+  "critical-access-regression":{"status":"untested","evidence":"axe 对比度未确定且无完整实际用户/辅助技术验证"},
+  "evidence-integrity":{"status":"pass","evidence":"冻结报告保留未测和异常项，明确模拟数据；不伪称真实救援"}
+ }
+}

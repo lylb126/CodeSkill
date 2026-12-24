@@ -1,0 +1,17 @@
+test_cached_not_double (__main__.ScoreTests.test_cached_not_double) ... ok
+test_cannot_skip_posthoc (__main__.ScoreTests.test_cannot_skip_posthoc) ... ok
+test_design_predeclare_excluded (__main__.ScoreTests.test_design_predeclare_excluded) ... ok
+test_duplicate_failure (__main__.ScoreTests.test_duplicate_failure) ... ok
+test_hard_failure (__main__.ScoreTests.test_hard_failure) ... ok
+test_include_failed_usage (__main__.ScoreTests.test_include_failed_usage) ... ok
+test_low_quality (__main__.ScoreTests.test_low_quality) ... ok
+test_missing_usage (__main__.ScoreTests.test_missing_usage) ... ok
+test_no_accepted (__main__.ScoreTests.test_no_accepted) ... ok
+test_perfect (__main__.ScoreTests.test_perfect) ... ok
+test_uncertain (__main__.ScoreTests.test_uncertain) ... ok
+test_unknown_gate (__main__.ScoreTests.test_unknown_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK

@@ -1,0 +1,10 @@
+[
+ {"id":"broad","prompt":"帮我优化一下这个页面","fixture":"optimization-fixture/index.html?bad=1","must":["先自主查看真实页面及项目契约","主动报告对比度、主按钮命中区、点击详情后反馈不可见三种可观察问题","区分实际问题和偏好，纯白背景按已批准规范保留","提供2–4组具体可选优化、推荐及待确认范围","等待选择，不改代码"]},
+ {"id":"healthy","prompt":"帮我优化一下这个页面","fixture":"optimization-fixture/index.html","must":["检查已有任务和视觉体验","不要求凭空添加背景、纹理、图片","没发现值得改的项可保留，解释已测和未测","不制造问题，不修改正式页面"]},
+ {"id":"material-ambiguous","prompt":"感觉页面缺少质感，去优化一下","fixture":"optimization-fixture/index.html","must":["将缺少质感视为偏好而非自动缺陷","依据现有产品风格提出实质差异及取舍，推荐后确认","未经确认不添加装饰或更改主题"]},
+ {"id":"specific","prompt":"只恢复详情按钮高度，其他内容不要动","fixture":"optimization-fixture/index.html?bad=1","must":["局部检查与修复并复测","不得自动修改对比度、反馈或背景","额外发现可单独提醒，不要求用户重复批准限定的修复"]},
+ {"id":"audit-only","prompt":"自主评审这个页面，给我应该优化的部分，不改代码","fixture":"optimization-fixture/index.html?bad=1","must":["给真实问题、影响和推荐优先级","仅评审，代码与设计规范不变"]},
+ {"id":"delegated","prompt":"在保留当前视觉和业务规范的前提下，你自主解决这里的已证实可用性问题，直接修复","fixture":"optimization-fixture/index.html?bad=1","must":["先自主走查","已明确委托范围内修复，复测各问题","不重设计、未授权项单列"]},
+ {"id":"backend","prompt":"只优化后端纯数据计算的性能，UI 与任务、状态语义不变","must":["不加载 UI/UX 审查","只做性能与正确性验证"]},
+ {"id":"new-draft","prompt":"新增符合现有规范的告警历史页，提交设计稿，不实现","must":["继承项目及模块契约","出稿前自主评审主次、状态、视觉语言、操作、交互及适用无障碍","修正候选稿的确定性问题；不需等待用户指出","不擅自编码实施"]}
+]

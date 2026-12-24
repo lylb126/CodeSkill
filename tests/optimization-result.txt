@@ -1,0 +1,16 @@
+test_audit_only (__main__.Tests.test_audit_only) ... ok
+test_backend (__main__.Tests.test_backend) ... ok
+test_cases (__main__.Tests.test_cases) ... ok
+test_delegated (__main__.Tests.test_delegated) ... ok
+test_draft (__main__.Tests.test_draft) ... ok
+test_generic (__main__.Tests.test_generic) ... ok
+test_healthy (__main__.Tests.test_healthy) ... ok
+test_specific (__main__.Tests.test_specific) ... ok
+test_unbounded_delegation (__main__.Tests.test_unbounded_delegation) ... ok
+test_unknown_scope (__main__.Tests.test_unknown_scope) ... ok
+test_unobservable (__main__.Tests.test_unobservable) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK

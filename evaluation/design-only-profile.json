@@ -1,0 +1,7 @@
+{
+ "id":"design-only",
+ "description":"仅设计/探索。B1/B2、X1–X4 与 S1/S2 均只评预期设计契约/稿件，不宣称真实运行或用户验证；已批准适用的现行规则在所有组中保留。",
+ "applicable":["B1","B2","X1","X2","X3","X4","U1","U2","U3","S1","S2","G1","G2","G3"],
+ "excluded":{"I1":"不要求前端运行，实际组件操作另测","I2":"设计阶段不产生可执行代码或真实构建"},
+ "gates":{"critical-task":"required","truth-safety":"required","scope-approval":"required","critical-access-regression":"required","evidence-integrity":"required"}
+}

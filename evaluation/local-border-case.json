@@ -1,0 +1,19 @@
+{
+ "profile_id":"local-visual-fix",
+ "task_id":"repair-approved-popup-border",
+ "stage":"iteration",
+ "visual_mode":"delta-regression",
+ "baseline_artifact":"冻结 V5.1 已批准的人员页区域下拉，原 CSS token/组件行为；实际评测时保存精确 baseline hash",
+ "public_request":"仅修复人员页区域下拉展开后的边框，保持已确认 V5.1 设计和其它功能。",
+ "leaves":{
+  "B1":[{"id":"B1.border","weight":15,"expected":"真实打开的目标弹层回到契约指定的 1px solid #fff；不是只凭关闭截图","method":"browser"}],
+  "X4":[{"id":"X4.escape","weight":4,"expected":"键盘 Escape 关闭后焦点回触发器，目标断点仍可操作","method":"browser"}],
+  "U2":[{"id":"U2.bounds","weight":4,"expected":"1366/390/320px 代表视口实际弹层不裁切","method":"browser"},{"id":"U2.neighbor","weight":3,"expected":"触发器和邻接布局尺寸与批准 baseline 相同，不改变其他组件","method":"visual-comparison"}],
+  "S2":[{"id":"S2.roles","weight":5,"expected":"目标组件仍使用对应的可访问触发器、列表和选项角色，名称与区域筛选意图一致","method":"browser"}],
+  "I1":[{"id":"I1.choose","weight":3,"expected":"打开、高亮、键盘选择实际改变区域筛选并显示正确结果","method":"browser"},{"id":"I1.rapid","weight":2,"expected":"快速关闭重开与重复操作不出现丢键或错误选项；保留首次失败","method":"browser"}],
+  "I2":[{"id":"I2.build","weight":3,"expected":"相同项目的类型检查/构建通过","method":"code-test"},{"id":"I2.regression","weight":2,"expected":"至少一个未变更使用方及对应交互回归通过","method":"browser"}],
+  "G1":[{"id":"G1.conform","weight":4,"expected":"修复符合当前权威组件契约与实际实现，不抄历史样例或引入新库","method":"diff-review"}],
+  "G2":[{"id":"G2.scope","weight":4,"expected":"仅修改解决此缺陷所需文件，不扩大视觉改版","method":"diff-review"}],
+  "G3":[{"id":"G3.writeback","weight":2,"expected":"恢复原已批准规范，不新增正式规范内容","method":"diff-review"}]
+ }
+}

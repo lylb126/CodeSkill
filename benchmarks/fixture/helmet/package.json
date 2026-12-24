@@ -1,0 +1,1 @@
+{"name":"lanyu-monitor","version":"5.1.0","private":true,"type":"module","scripts":{"build":"vite build","check":"tsc --noEmit"},"dependencies":{"@base-ui/react":"1.10.0","react":"19.2.3","react-dom":"19.2.3"},"devDependencies":{"vite":"7.3.0","typescript":"5.9.3","@types/react":"19.2.7","@types/react-dom":"19.2.3"}}

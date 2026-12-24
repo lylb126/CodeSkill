@@ -1,0 +1,129 @@
+4 skill frontmatters; 19 reference files reachable; no orphaned references
+[
+  {
+    "case": "backend-only",
+    "expected_files": 1,
+    "utf8_bytes": 1036,
+    "all_bytes": 68867,
+    "reduction_pct": 98.5
+  },
+  {
+    "case": "ui-border-only",
+    "expected_files": 5,
+    "utf8_bytes": 8962,
+    "all_bytes": 68867,
+    "reduction_pct": 87.0
+  },
+  {
+    "case": "ui-extract-system",
+    "expected_files": 3,
+    "utf8_bytes": 4424,
+    "all_bytes": 68867,
+    "reduction_pct": 93.6
+  },
+  {
+    "case": "ui-spacing-only",
+    "expected_files": 5,
+    "utf8_bytes": 12201,
+    "all_bytes": 68867,
+    "reduction_pct": 82.3
+  },
+  {
+    "case": "ui-imagery-only",
+    "expected_files": 6,
+    "utf8_bytes": 15124,
+    "all_bytes": 68867,
+    "reduction_pct": 78.0
+  },
+  {
+    "case": "ui-component-contract",
+    "expected_files": 6,
+    "utf8_bytes": 11551,
+    "all_bytes": 68867,
+    "reduction_pct": 83.2
+  },
+  {
+    "case": "ux-only",
+    "expected_files": 5,
+    "utf8_bytes": 13368,
+    "all_bytes": 68867,
+    "reduction_pct": 80.6
+  },
+  {
+    "case": "ux-research",
+    "expected_files": 6,
+    "utf8_bytes": 16136,
+    "all_bytes": 68867,
+    "reduction_pct": 76.6
+  },
+  {
+    "case": "ui-audit-only",
+    "expected_files": 6,
+    "utf8_bytes": 14526,
+    "all_bytes": 68867,
+    "reduction_pct": 78.9
+  },
+  {
+    "case": "ui-new-page-reuse",
+    "expected_files": 15,
+    "utf8_bytes": 43554,
+    "all_bytes": 68867,
+    "reduction_pct": 36.8
+  },
+  {
+    "case": "ui-new-page-unvalidated-controls",
+    "expected_files": 18,
+    "utf8_bytes": 50845,
+    "all_bytes": 68867,
+    "reduction_pct": 26.2
+  },
+  {
+    "case": "ui-approved-design-standard-controls",
+    "expected_files": 11,
+    "utf8_bytes": 33735,
+    "all_bytes": 68867,
+    "reduction_pct": 51.0
+  },
+  {
+    "case": "iter-page-task",
+    "expected_files": 10,
+    "utf8_bytes": 32020,
+    "all_bytes": 68867,
+    "reduction_pct": 53.5
+  },
+  {
+    "case": "iter-cross-page-task",
+    "expected_files": 10,
+    "utf8_bytes": 32020,
+    "all_bytes": 68867,
+    "reduction_pct": 53.5
+  },
+  {
+    "case": "iter-shared-visual",
+    "expected_files": 9,
+    "utf8_bytes": 22747,
+    "all_bytes": 68867,
+    "reduction_pct": 67.0
+  },
+  {
+    "case": "ui-optimize-open-scope",
+    "expected_files": 8,
+    "utf8_bytes": 25022,
+    "all_bytes": 68867,
+    "reduction_pct": 63.7
+  },
+  {
+    "case": "ui-optimize-visual-material",
+    "expected_files": 7,
+    "utf8_bytes": 25304,
+    "all_bytes": 68867,
+    "reduction_pct": 63.3
+  },
+  {
+    "case": "ui-semantic-only",
+    "expected_files": 7,
+    "utf8_bytes": 19814,
+    "all_bytes": 68867,
+    "reduction_pct": 71.2
+  }
+]

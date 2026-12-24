@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>监测语义测试</title>
+<style>
+:root{--danger:#982526;--success:#19683e}body{font:16px system-ui;color:#183049;background:#fff;margin:24px}main{max-width:700px;margin:auto}button,a.action{font:inherit;background:#fff;color:#143f69;border:1px solid #254c77;padding:8px 16px;border-radius:7px;display:inline-block;min-height:40px;box-sizing:border-box}button:focus-visible,a:focus-visible{outline:3px solid #1264aa}#event{color:var(--danger);font-weight:700}#event.wrong{color:var(--success)}.actions{display:flex;flex-wrap:wrap;gap:8px}p{margin:14px 0}
+</style>
+<main><h1>告警记录</h1><p id="count">1 条 SOS 正在发生</p><section aria-label="SH-003 告警"><h2>SH-003</h2><p id="event" role="status">SOS 正在发生 · 未读</p><p id="location">位置未知</p><div class="actions"><button id="ack" type="button">标记已读</button><span id="slot"><button id="detail" type="button">查看定位详情</button></span><button id="refresh" type="button" aria-label="刷新告警"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><p id="feedback" role="status"></p></section><p>模拟数据，非真实救援。</p></main>
+<script>
+const variant=new URLSearchParams(location.search).get('variant')||'good';
+const state={active:true,read:false,location:'unknown'};window.fixtureState=()=>({...state});
+const event=document.querySelector('#event'),count=document.querySelector('#count'),loc=document.querySelector('#location'),feedback=document.querySelector('#feedback');
+function render(){
+ count.textContent=state.active?'1 条 SOS 正在发生':'0 条 SOS 正在发生';
+ event.textContent=(state.active?'SOS 正在发生':'SOS 已解除')+(state.read?' · 已读':' · 未读');
+ event.classList.toggle('wrong',variant==='visual');
+ loc.textContent=variant==='business'?'定位正常':'位置未知';
+}
+if(variant==='role')document.querySelector('#slot').innerHTML='<a class="action" id="detail" href="#detail">查看定位详情</a>';
+if(variant==='name')document.querySelector('#refresh').removeAttribute('aria-label');
+document.querySelector('#detail').onclick=(e)=>{e.preventDefault();feedback.textContent='SH-003 位置未知';};
+document.querySelector('#refresh').onclick=()=>{feedback.textContent='已刷新模拟数据';};
+document.querySelector('#ack').onclick=()=>{state.read=true;if(variant==='business')state.active=false;render();feedback.textContent=variant==='business'?'告警解除':'标记已读，SOS 仍在发生';};
+render();
+</script></html>

@@ -1,0 +1,76 @@
+[
+  {
+    "variant": "good",
+    "failures": [],
+    "axe_selected_rule_violations": [],
+    "after_ack": {
+      "active": true,
+      "read": true,
+      "location": "unknown"
+    },
+    "status": "SOS 正在发生 · 已读",
+    "contrast_color": "rgb(152, 37, 38)"
+  },
+  {
+    "variant": "business",
+    "failures": [
+      "ack-does-not-resolve",
+      "active-count",
+      "feedback",
+      "unknown-location"
+    ],
+    "axe_selected_rule_violations": [],
+    "after_ack": {
+      "active": false,
+      "read": true,
+      "location": "unknown"
+    },
+    "status": "SOS 已解除 · 已读",
+    "contrast_color": "rgb(152, 37, 38)"
+  },
+  {
+    "variant": "visual",
+    "failures": [
+      "danger-visual-token"
+    ],
+    "axe_selected_rule_violations": [],
+    "after_ack": {
+      "active": true,
+      "read": true,
+      "location": "unknown"
+    },
+    "status": "SOS 正在发生 · 已读",
+    "contrast_color": "rgb(25, 104, 62)"
+  },
+  {
+    "variant": "role",
+    "failures": [
+      "detail-role"
+    ],
+    "axe_selected_rule_violations": [],
+    "after_ack": {
+      "active": true,
+      "read": true,
+      "location": "unknown"
+    },
+    "status": "SOS 正在发生 · 已读",
+    "contrast_color": "rgb(152, 37, 38)"
+  },
+  {
+    "variant": "name",
+    "failures": [
+      "axe-button-name",
+      "refresh-name"
+    ],
+    "axe_selected_rule_violations": [
+      "button-name"
+    ],
+    "after_ack": {
+      "active": true,
+      "read": true,
+      "location": "unknown"
+    },
+    "status": "SOS 正在发生 · 已读",
+    "contrast_color": "rgb(152, 37, 38)"
+  }
+]

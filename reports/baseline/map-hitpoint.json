@@ -1,0 +1,248 @@
+[
+  {
+    "width": 1366,
+    "scene": "8 人 · 典型",
+    "markers": [
+      {
+        "id": "SH-001",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-002",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-003",
+        "danger": true,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-004",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-005",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-006",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-007",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "width": 1366,
+    "scene": "120 人 · 压力样例",
+    "markers": [
+      {
+        "id": "SH-003",
+        "danger": true,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-113",
+        "danger": true,
+        "inViewport": true,
+        "hit": false,
+        "blocker": "map-dock glass "
+      },
+      {
+        "id": "SH-062",
+        "danger": false,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "scene": "8 人 · 典型",
+    "markers": [
+      {
+        "id": "SH-001",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-002",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-003",
+        "danger": true,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-004",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-005",
+        "danger": false,
+        "inViewport": true,
+        "hit": false,
+        "blocker": "map-dock glass "
+      },
+      {
+        "id": "SH-006",
+        "danger": false,
+        "inViewport": true,
+        "hit": false,
+        "blocker": "map-dock glass "
+      },
+      {
+        "id": "SH-007",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "scene": "120 人 · 压力样例",
+    "markers": [
+      {
+        "id": "SH-003",
+        "danger": true,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-113",
+        "danger": true,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-062",
+        "danger": false,
+        "inViewport": true,
+        "hit": false,
+        "blocker": "map-dock glass "
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "scene": "8 人 · 典型",
+    "markers": [
+      {
+        "id": "SH-001",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-002",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-003",
+        "danger": true,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-004",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-005",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-006",
+        "danger": false,
+        "inViewport": true,
+        "hit": false,
+        "blocker": "map-dock glass "
+      },
+      {
+        "id": "SH-007",
+        "danger": false,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "scene": "120 人 · 压力样例",
+    "markers": [
+      {
+        "id": "SH-003",
+        "danger": true,
+        "inViewport": true,
+        "hit": true,
+        "blocker": null
+      },
+      {
+        "id": "SH-113",
+        "danger": true,
+        "inViewport": false,
+        "hit": false,
+        "blocker": null
+      },
+      {
+        "id": "SH-062",
+        "danger": false,
+        "inViewport": true,
+        "hit": false,
+        "blocker": "map-dock glass "
+      }
+    ]
+  }
+]

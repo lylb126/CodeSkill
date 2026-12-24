@@ -1,0 +1,6 @@
+{
+  "source_archive_sha256": "e80b4c7ffbf972174c8c8d465c0090dc17216100182d523aedcb2d8a649e8c53",
+  "runtime_only_archive_sha256": "754a122a2f5a4de97fcbbd8a770155db038df2e0d056ad3994171a08360ea9f4",
+  "version": "V1.13",
+  "scope": "only AGENTS.md and four UI/UX SKILL/reference trees; byte-preserved"
+}

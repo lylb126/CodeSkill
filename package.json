@@ -1,0 +1,1 @@
+{"name":"codeskill-evaluation","private":true,"version":"1.0.0","devDependencies":{"axe-core":"4.14.1","js-tiktoken":"1.0.21"},"scripts":{"check":"python ci.py --stage static","regression":"python ci.py --stage all"}}
