@@ -20,7 +20,8 @@ def prepare(case, version, dest):
         routing=(repo/'AGENTS.md').read_text(encoding='utf-8')
         ui_routing=routing.split('\n## 架构',1)[0].rstrip()+'\n'
         if '<!-- codeskill:begin -->' in ui_routing:
-            ui_routing+='<!-- codeskill:end -->\n'
+            if '<!-- codeskill:end -->' not in ui_routing:
+                ui_routing+='<!-- codeskill:end -->\n'
             shutil.copytree(repo/'codeskill-workflow',dest/'codeskill-workflow',ignore=shutil.ignore_patterns('__pycache__'))
         (dest/'AGENTS.md').write_text(ui_routing,encoding='utf-8')
         for name in UI_NAMES: shutil.copytree(repo/'.agents/skills'/name,dest/'.agents/skills'/name)

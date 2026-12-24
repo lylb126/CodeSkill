@@ -18,6 +18,12 @@ def nonempty(s):
     return isinstance(s, str) and bool(s.strip())
 
 
+def managed_block(text):
+    if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(BEGIN) >= text.index(END):
+        raise ValueError('invalid source routing markers')
+    return text[text.index(BEGIN):text.index(END)+len(END)]+'\n'
+
+
 def routing_proposal(existing, canonical, legacy):
     if existing.count(BEGIN) or existing.count(END):
         if existing.count(BEGIN) != 1 or existing.count(END) != 1:
@@ -56,7 +62,7 @@ def runtime_files(root):
 
 def install_check(project, cwd, source=ROOT):
     errors, notes = [], []
-    canonical = read_text(source / 'AGENTS.md').replace('\r\n', '\n').rstrip('\n')
+    canonical = managed_block(read_text(source / 'AGENTS.md').replace('\r\n', '\n')).rstrip('\n')
     root_file = project / 'AGENTS.md'
     if not root_file.is_file():
         errors.append('missing project AGENTS.md')
@@ -266,7 +272,7 @@ def main():
             dst = a.project / 'AGENTS.md'
             old = read_text(dst) if dst.exists() else ''
             # Preserve the project's newline convention and unrelated contents.
-            canonical = read_text(ROOT / 'AGENTS.md')
+            canonical = managed_block(read_text(ROOT / 'AGENTS.md').replace('\r\n', '\n'))
             legacy = read_text(ROOT / 'codeskill-workflow/routing-v113.txt')
             if '\r\n' in old:
                 canonical, legacy = (s.replace('\n', '\r\n') for s in (canonical, legacy))

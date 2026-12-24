@@ -15,7 +15,7 @@ SPEC = importlib.util.spec_from_file_location("gov", ROOT/"codeskill-workflow/ch
 G = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(G)
 EXAMPLE = json.loads((ROOT/"codeskill-workflow/example.json").read_text())
-CANON = (ROOT/"AGENTS.md").read_text()
+CANON = G.managed_block((ROOT/"AGENTS.md").read_text())
 LEGACY = (ROOT/"codeskill-workflow/routing-v113.txt").read_text()
 
 
@@ -43,12 +43,14 @@ class Governance(unittest.TestCase):
         old = "# Project custom rule\nUse existing theme.\n"
         merged = G.routing_proposal(old, CANON, LEGACY)
         self.assertTrue(merged.startswith(old))
+        self.assertNotIn("architecture-boundary", merged)
         self.assertEqual(G.routing_proposal(merged,CANON,LEGACY), merged)
 
     def test_upgrade_exact_old_router(self):
         old = "# Company\n\n"+LEGACY+"\n# More\n"
         new = G.routing_proposal(old,CANON,LEGACY)
         self.assertEqual(new, "# Company\n\n"+CANON+"\n# More\n")
+        self.assertEqual(G.routing_proposal(LEGACY+"\n## 架构\nCustom policy\n",CANON,LEGACY), CANON+"\n## 架构\nCustom policy\n")
 
     def test_edited_legacy_needs_reconcile(self):
         with self.assertRaises(ValueError):

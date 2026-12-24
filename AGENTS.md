@@ -9,6 +9,7 @@
 
 L3/L4、安装/升级、跨会话、发布：必读 [执行治理](codeskill-workflow/GUIDE.md) 对应段；未接入/未分派/未测/排除不算完成。
 
+<!-- codeskill:end -->
+
 ## 架构
 涉及架构边界、职责、生命周期、并发或显著重构时，按需加载 `.agents/skills/architecture-boundary/SKILL.md`。纯 UI 局部修复不默认加载架构规则。评测与维护任务按需读 docs/MAINTENANCE.md；普通业务任务不读取评分、fixture、历史报告。
-<!-- codeskill:end -->
