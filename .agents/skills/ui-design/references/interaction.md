@@ -27,3 +27,6 @@
 | 后台提交/加载 | 状态可理解、避免重复操作 | pending→success/error，必要时进度/文案 | 真实响应驱动，不用固定动画制造成功 | 超时、失败、可重试、保留已输入内容 |
 优先功能性（productive）动效处理频繁工作；表现性（expressive）仅少数有意义场景。与项目视觉语言、平台和任务频率匹配，禁止把统一数值套到每个控件。记录实际曲线、时长、属性、触发和结束条件；可复用已有 Token。无真实设计依据时用候选范围并实测，不当作通用规范。关键状态反馈和操作不可等待动效结束；测试多次触发、退出、取消、切换选择、低性能以及 prefers-reduced-motion。验证真实视频/逐帧或浏览器状态证据而非静态截图。
 参考：[Apple HIG Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)、[Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)（按选择范围组织命令，区别操作工具与通知）；[IBM Carbon Motion](https://github.com/carbon-design-system/carbon/tree/main/packages/motion) 的动效语义和 Token；[Primer ActionBar](https://primer-docs-preview.github.com/product/components/action-bar/guidelines/) 的动作分组及主次；[W3C APG](https://github.com/w3c/aria-practices/blob/main/content/practices/keyboard-interface/keyboard-interface-practice.html) 的键盘交互。只吸收原则，不强制安装库。
+
+## 表单/设置/检查器（存在时）
+先按任务与业务语义分组字段/权限，短表单可单组；比较桌面双列（标签、控件对齐）与纵向布局，按标签长度、阅读/输入路径、设备选择。组标题说明目的，组内尺寸统一；提示就近，错误不移除输入；长表单正文滚动而提交/取消可达，窄屏允许回流。不要为分组套无意义卡片；参考 [Apple GroupedFormStyle](https://developer.apple.com/documentation/swiftui/groupedformstyle)、[Form](https://developer.apple.com/documentation/swiftui/form) 的平台适配，不把原生样式强加于所有 Web 项目。
