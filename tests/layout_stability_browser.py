@@ -23,7 +23,7 @@ const fault=new URLSearchParams(location.search).get('fault');
 if(fault==='inline')$('card').insertBefore($('batch'),$('table-area'));
 if(fault==='global-command')$('layer').append($('batch'));
 if(fault==='offcenter')$('layer').style.left='30%';
-if(fault==='occlusion'){$('layer').style.top='160px';$('notice').style.width='calc(100vw - 10px)';$('notice').style.pointerEvents='auto'}
+if(fault==='occlusion'){$('layer').style.top='160px';$('notice').style.width='calc(100vw - 10px)';$('notice').style.height='80px';$('notice').style.pointerEvents='auto'}
 if(fault==='last-page-shrink')$('table-area').style.minHeight='0';
 function refresh(){let count=Number($('one').checked)+Number(!$('second-row').hidden&&$('two').checked);$('count').textContent=count+' selected';$('batch').hidden=!count}
 function clear(){ $('one').checked=$('two').checked=false;refresh() }
