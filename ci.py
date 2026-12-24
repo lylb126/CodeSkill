@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as d:
     shutil.copy2(ROOT/'benchmarks/versions/routing-v113.json',base/'tests/routing-cases.json')
     run('file-token-estimate',['node','tests/token_counts.cjs',str(base)],lambda s:bool(json.loads(s)['routes']))
 if a.stage=='all':
-    for f in ['tests/browser_checks.py','tests/optimization_browser.py','tests/semantics_browser.py','tests/evidence_browser.py','tests/layout_stability_browser.py','tests/pane_form_browser.py','regression/inheritance-oracle.py']:
+    for f in ['tests/browser_checks.py','tests/optimization_browser.py','tests/semantics_browser.py','tests/evidence_browser.py','tests/layout_stability_browser.py','tests/pane_form_browser.py','tests/nested_scroll_focus_browser.py','tests/region_update_browser.py','tests/disclosure_browser.py','regression/inheritance-oracle.py']:
         run(Path(f).stem,[sys.executable,f])
     run('v51-mock-gate',[sys.executable,'regression/v51-gate.py'],lambda s: all(x['passed'] for x in json.loads(s)))
 summary={'kind':'deterministic-regression-not-live-model-output','stage':a.stage,'steps':steps,'passed':all(x['passed'] for x in steps),'live_model':'not_run','quality_score':None,'usage':None}
