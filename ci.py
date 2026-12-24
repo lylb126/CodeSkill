@@ -22,10 +22,11 @@ def run(name,cmd,parse=None):
     (out/(name+'.log')).write_text(stdout+'\n'+stderr,encoding='utf-8')
     steps.append({'step':name,'passed':ok,'seconds':round(time.monotonic()-start,2)})
     print(name,'PASS' if ok else 'FAIL',flush=True)
-for file in ['tests/static_checks.py','tests/iteration_policy.py','tests/optimization_policy.py','tests/governance_checks.py','evaluation/tests.py','evaluation/tests_v11.py']:
+for file in ['tests/static_checks.py','tests/iteration_policy.py','tests/optimization_policy.py','tests/governance_checks.py','tests/evidence_checks.py','evaluation/tests.py','evaluation/tests_v11.py','evaluation/tests_first_pass.py']:
     run(Path(file).stem+'-'+Path(file).parent.name,[sys.executable,file])
 run('fixture-events',['node','tests/fixture_events.cjs'])
 run('benchmark-gate-self-test',[sys.executable,'benchmarks/evaluate.py','--self-test'])
+run('governance-replay-fixture',[sys.executable,'benchmarks/governance_fixture.py','self-test'])
 run('benchmark-dry-run',[sys.executable,'benchmarks/evaluate.py'])
 with tempfile.TemporaryDirectory() as d:
     with zipfile.ZipFile(ROOT/'benchmarks/versions/UI-UX-Skill-V1.13-Test.zip') as z:z.extractall(d)
@@ -36,7 +37,7 @@ with tempfile.TemporaryDirectory() as d:
     shutil.copy2(ROOT/'benchmarks/versions/routing-v113.json',base/'tests/routing-cases.json')
     run('file-token-estimate',['node','tests/token_counts.cjs',str(base)],lambda s:bool(json.loads(s)['routes']))
 if a.stage=='all':
-    for f in ['tests/browser_checks.py','tests/optimization_browser.py','tests/semantics_browser.py','regression/inheritance-oracle.py']:
+    for f in ['tests/browser_checks.py','tests/optimization_browser.py','tests/semantics_browser.py','tests/evidence_browser.py','regression/inheritance-oracle.py']:
         run(Path(f).stem,[sys.executable,f])
     run('v51-mock-gate',[sys.executable,'regression/v51-gate.py'],lambda s: all(x['passed'] for x in json.loads(s)))
 summary={'kind':'deterministic-regression-not-live-model-output','stage':a.stage,'steps':steps,'passed':all(x['passed'] for x in steps),'live_model':'not_run','quality_score':None,'usage':None}
