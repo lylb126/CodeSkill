@@ -1,0 +1,7 @@
+{
+ "id":"non-ui-business",
+ "description":"独立 CSV 列序或纯逻辑，不加载 UI；评分范围是业务契约、真实代码、无关改动。",
+ "applicable":["B1","B2","I2","G1","G2","G3"],
+ "excluded":{"X1":"界面及任务入口不变","X2":"任务路径不变","X3":"界面反馈不变","X4":"UI 可达性不受影响","U1":"无 UI","U2":"无 UI","U3":"无 UI","S1":"界面与状态语义不变","S2":"组件无变更","I1":"无 UI 组件"},
+ "gates":{"critical-task":"required","truth-safety":"required","scope-approval":"required","critical-access-regression":"N/A: 无界面消费者改动；业务回归由关键任务门槛覆盖","evidence-integrity":"required"}
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "bad": false,
+    "width": 1280,
+    "contrast": 8.05,
+    "height": 42,
+    "feedback_visible": true,
+    "status_preserved": true,
+    "overflow": false
+  },
+  {
+    "bad": true,
+    "width": 1280,
+    "contrast": 1.88,
+    "height": 18,
+    "feedback_visible": false,
+    "status_preserved": true,
+    "overflow": false
+  },
+  {
+    "bad": false,
+    "width": 320,
+    "contrast": 8.05,
+    "height": 42,
+    "feedback_visible": true,
+    "status_preserved": true,
+    "overflow": false
+  },
+  {
+    "bad": true,
+    "width": 320,
+    "contrast": 1.88,
+    "height": 18,
+    "feedback_visible": false,
+    "status_preserved": true,
+    "overflow": false
+  }
+]

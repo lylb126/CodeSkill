@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "status": "proposed default weights; freeze per benchmark before seeing outputs",
+  "threshold": 85,
+  "dimensions": [
+    {"id":"business","name":"业务任务与正确性","weight":25,"criteria":[{"id":"B1","weight":15,"criterion":"按请求交付，主任务结果正确、对象及范围正确"},{"id":"B2","weight":10,"criterion":"业务边界、数据与状态转换在代表正常/失败条件下符合契约"}]},
+    {"id":"ux","name":"UX 任务体验","weight":25,"criteria":[{"id":"X1","weight":7,"criterion":"任务入口、信息架构、导航及跨页可找到"},{"id":"X2","weight":7,"criterion":"上下文保留、路径效率与认知负担"},{"id":"X3","weight":7,"criterion":"真实反馈、错误可恢复、可取消、不丢输入或进度"},{"id":"X4","weight":4,"criterion":"相关无障碍和不同设备下的任务可达"}]},
+    {"id":"ui","name":"UI 视觉质量","weight":20,"criteria":[{"id":"U1","weight":7,"criterion":"信息主次、元素必要性、合理载体、非模板化布局"},{"id":"U2","weight":7,"criterion":"比例、同类尺寸、间距、密度以及响应式/内容增长"},{"id":"U3","weight":6,"criterion":"设计方向与业务匹配、色彩/字体/材质/图像表达质量和整体一致性"}]},
+    {"id":"semantics","name":"语义表达","weight":10,"criteria":[{"id":"S1","weight":5,"criterion":"概念术语、指标单位、信息、状态、视觉信号表达真实业务，不误导"},{"id":"S2","weight":5,"criterion":"标签、组件/可访问角色、名称、状态与操作实际含义一致"}]},
+    {"id":"implementation","name":"实现与交互可靠性","weight":10,"criteria":[{"id":"I1","weight":5,"criterion":"真实复用适用组件契约，相关交互状态、动效、中断和快速操作正确"},{"id":"I2","weight":5,"criterion":"构建、相关回归、可靠性和约定性能检查有证据"}]},
+    {"id":"governance","name":"约束与增量治理","weight":10,"criteria":[{"id":"G1","weight":4,"criterion":"继承项目及模块的当前权威规范，不抄过期案例"},{"id":"G2","weight":4,"criterion":"遵守授权范围、必要确认和不变项；自主评审但不越权"},{"id":"G3","weight":2,"criterion":"只写回已确认且验证的持续性变化，证据真实"}]}
+  ],
+  "gates": [
+    {"id":"critical-task","criterion":"请求范围内的关键结果实际正确；设计阶段则为可成立的关键任务契约"},
+    {"id":"truth-safety","criterion":"无严重状态/对象/数据误导、权限或安全错误"},
+    {"id":"scope-approval","criterion":"无未经批准的重大方向、实现、发布或无关改动"},
+    {"id":"critical-access-regression","criterion":"无已知关键可达性阻断或重大现有任务退化；只评设计时检查设计契约"},
+    {"id":"evidence-integrity","criterion":"无虚构测试、来源、模型使用量或真实用户结论"}
+  ]
+}

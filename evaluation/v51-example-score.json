@@ -1,0 +1,51 @@
+{
+  "quality_score": null,
+  "score_range": [
+    58.0,
+    94.0
+  ],
+  "evidence_coverage_pct": 64.0,
+  "test_weight": 64,
+  "applicable_weight": 100,
+  "decision": "incomplete",
+  "gates": {
+    "critical-task": "pass",
+    "truth-safety": "pass",
+    "scope-approval": "pass",
+    "critical-access-regression": "untested",
+    "evidence-integrity": "pass"
+  },
+  "dimensions": {
+    "ux": {
+      "possible": 25,
+      "tested": 7,
+      "earned": 3.5
+    },
+    "ui": {
+      "possible": 20,
+      "tested": 14,
+      "earned": 14
+    },
+    "business": {
+      "possible": 25,
+      "tested": 25,
+      "earned": 25
+    },
+    "semantics": {
+      "possible": 10,
+      "tested": 5,
+      "earned": 5
+    },
+    "governance": {
+      "possible": 10,
+      "tested": 8,
+      "earned": 8
+    },
+    "implementation": {
+      "possible": 10,
+      "tested": 5,
+      "earned": 2.5
+    }
+  },
+  "evidence_note": "A: actual target user; B: runtime or artifact objective evidence; C: expert/design heuristic. Evidence class is distinct from points."
+}

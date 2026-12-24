@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>监测演示</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;color:#172b45;background:#fff;margin:0;padding:24px}main{max-width:700px;margin:auto}.summary{color:#3b526c;font-size:15px}.status{color:#214e85;font-weight:650}button{font:inherit;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid #355f92;background:white;color:#214e85}button:focus-visible{outline:2px solid #0b67c2;outline-offset:2px}.primary{background:#145c9f;color:white}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.details{margin-top:12px}.card{border:1px solid #b0c3d6;padding:16px;border-radius:12px;margin-bottom:16px}.bad .summary{color:#bdbdbd}.bad .primary{height:18px;min-height:18px;line-height:14px;padding:0 8px}.bad #result{display:none}
+</style></head><body><main><h1>告警记录</h1><p class="summary">2 条告警仍在发生</p><section class="card" aria-label="当前告警"><p class="status">主动 SOS · SH-003</p><p>位置未知</p><div class="actions"><button id="detail" class="primary">查看详情</button><button id="read">标记已读</button></div><p class="details" id="result" role="status"></p></section><p id="other">这里是演示数据，不用于真实救援。</p></main><script>
+const bad = new URLSearchParams(location.search).get('bad')==='1';if(bad) document.body.classList.add('bad');
+document.querySelector('#detail').onclick=()=>{document.querySelector('#result').textContent='SH-003 详情 · 位置未知'};
+document.querySelector('#read').onclick=()=>{document.querySelector('#result').textContent='SH-003 已读，SOS 仍在发生'};
+</script></body></html>

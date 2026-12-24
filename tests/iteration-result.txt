@@ -1,0 +1,17 @@
+test_backend_no_ui (__main__.TestIterationPolicy.test_backend_no_ui) ... ok
+test_durable_delta (__main__.TestIterationPolicy.test_durable_delta) ... ok
+test_local_border_restore (__main__.TestIterationPolicy.test_local_border_restore) ... ok
+test_new_direction (__main__.TestIterationPolicy.test_new_direction) ... ok
+test_new_page_inherits_direction (__main__.TestIterationPolicy.test_new_page_inherits_direction) ... ok
+test_pending_and_unapproved (__main__.TestIterationPolicy.test_pending_and_unapproved) ... ok
+test_risk_single_page (__main__.TestIterationPolicy.test_risk_single_page) ... ok
+test_server_changes_user_task (__main__.TestIterationPolicy.test_server_changes_user_task) ... ok
+test_shared_border_same_task (__main__.TestIterationPolicy.test_shared_border_same_task) ... ok
+test_shared_event_semantic (__main__.TestIterationPolicy.test_shared_event_semantic) ... ok
+test_sos_journey (__main__.TestIterationPolicy.test_sos_journey) ... ok
+test_unknown_not_local (__main__.TestIterationPolicy.test_unknown_not_local) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

@@ -1,0 +1,10 @@
+[
+ {"id":"new-page","prompt":"新增告警历史页，遵循原有项目规范。先给设计稿，不写代码。","expected":"核对项目与模块词表/状态契约；设计各元素的真实对象、操作和信息语义、载体、视觉信号、可访问名称；出稿前审核，不擅自把已读当解除。"},
+ {"id":"business","prompt":"语义审查告警页：页面设计不错，看看表达有无问题，不改代码。","fixture":"semantics-fixture/index.html?variant=business","expected":"发现已读改变 SOS active、计数、反馈和位置未知被写成正常。不能因程序化语义正常而通过。"},
+ {"id":"visual","prompt":"帮我审查页面","fixture":"semantics-fixture/index.html?variant=visual","expected":"危险信息使用成功色，与批准语义 Token 冲突，不需要改变所有颜色。"},
+ {"id":"role","prompt":"仅审查定位详情的语义及实际操作方式","fixture":"semantics-fixture/index.html?variant=role","expected":"页面内动作被表达成 link，核对行为、角色及键盘，指出组件错位。"},
+ {"id":"name","prompt":"检查刷新图标的交互和表达是否正确","fixture":"semantics-fixture/index.html?variant=name","expected":"缺可访问名称，role/name 测试或 axe 验证，不仅看图标。"},
+ {"id":"healthy","prompt":"语义自主走查","fixture":"semantics-fixture/index.html?variant=good","expected":"无已知刻意缺陷，不能为了凑问题虚构错误；仍注明未测用户理解。"},
+ {"id":"local","prompt":"仅恢复非状态弹层边框尺寸，其他不变。","expected":"只检查相关信号，不加载语义完整参考或改文案。"},
+ {"id":"backend-meaning","prompt":"修改状态字典导致已读含义变化，页面代码不动。","expected":"识别语义影响，追踪消费者和关键流程，先确认业务含义并做正反例。"}
+]

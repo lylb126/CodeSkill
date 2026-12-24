@@ -1,0 +1,7 @@
+{
+ "id":"full-demo-implementation",
+ "description":"完整产品任务：候选默认。按案例具体化业务数据、预期结果、视口、视觉参考和故障注入；所有组使用同一份冻结 profile。",
+ "applicable":["B1","B2","X1","X2","X3","X4","U1","U2","U3","S1","S2","I1","I2","G1","G2","G3"],
+ "excluded":{},
+ "gates":{"critical-task":"required","truth-safety":"required","scope-approval":"required","critical-access-regression":"required","evidence-integrity":"required"}
+}

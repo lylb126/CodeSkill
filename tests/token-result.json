@@ -1,0 +1,563 @@
+{
+  "measure": "UTF-8 bytes and file content token estimates (not actual model reads or billing)",
+  "v113": {
+    "total": {
+      "bytes": 68867,
+      "o200k": 18439,
+      "cl100k": 24708
+    },
+    "allEntrypoints": {
+      "bytes": 9559,
+      "o200k": 2569,
+      "cl100k": 3378
+    },
+    "files": [
+      {
+        "file": "AGENTS.md",
+        "bytes": 1036,
+        "o200k": 295,
+        "cl100k": 366
+      },
+      {
+        "file": ".agents/skills/ui-audit/SKILL.md",
+        "bytes": 1687,
+        "o200k": 450,
+        "cl100k": 597
+      },
+      {
+        "file": ".agents/skills/ui-design/SKILL.md",
+        "bytes": 3555,
+        "o200k": 971,
+        "cl100k": 1281
+      },
+      {
+        "file": ".agents/skills/ui-design-system/SKILL.md",
+        "bytes": 1472,
+        "o200k": 379,
+        "cl100k": 507
+      },
+      {
+        "file": ".agents/skills/ux-design/SKILL.md",
+        "bytes": 1809,
+        "o200k": 474,
+        "cl100k": 627
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/interaction.md",
+        "bytes": 1537,
+        "o200k": 403,
+        "cl100k": 544
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/optimization.md",
+        "bytes": 3623,
+        "o200k": 932,
+        "cl100k": 1331
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/semantics.md",
+        "bytes": 5086,
+        "o200k": 1334,
+        "cl100k": 1752
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/visual.md",
+        "bytes": 1529,
+        "o200k": 416,
+        "cl100k": 589
+      },
+      {
+        "file": ".agents/skills/ui-design/references/imagery-sources.md",
+        "bytes": 1986,
+        "o200k": 533,
+        "cl100k": 648
+      },
+      {
+        "file": ".agents/skills/ui-design/references/imagery.md",
+        "bytes": 6162,
+        "o200k": 1695,
+        "cl100k": 2357
+      },
+      {
+        "file": ".agents/skills/ui-design/references/inspiration.md",
+        "bytes": 3284,
+        "o200k": 860,
+        "cl100k": 1201
+      },
+      {
+        "file": ".agents/skills/ui-design/references/interaction.md",
+        "bytes": 5000,
+        "o200k": 1298,
+        "cl100k": 1731
+      },
+      {
+        "file": ".agents/skills/ui-design/references/iteration.md",
+        "bytes": 6873,
+        "o200k": 1822,
+        "cl100k": 2507
+      },
+      {
+        "file": ".agents/skills/ui-design/references/layout.md",
+        "bytes": 1883,
+        "o200k": 475,
+        "cl100k": 662
+      },
+      {
+        "file": ".agents/skills/ui-design/references/spacing-sources.md",
+        "bytes": 1112,
+        "o200k": 304,
+        "cl100k": 349
+      },
+      {
+        "file": ".agents/skills/ui-design/references/spacing.md",
+        "bytes": 4394,
+        "o200k": 1290,
+        "cl100k": 1739
+      },
+      {
+        "file": ".agents/skills/ui-design/references/visual.md",
+        "bytes": 1155,
+        "o200k": 312,
+        "cl100k": 459
+      },
+      {
+        "file": ".agents/skills/ui-design-system/references/component-contract.md",
+        "bytes": 3903,
+        "o200k": 1026,
+        "cl100k": 1357
+      },
+      {
+        "file": ".agents/skills/ui-design-system/references/component-sources.md",
+        "bytes": 1660,
+        "o200k": 411,
+        "cl100k": 491
+      },
+      {
+        "file": ".agents/skills/ui-design-system/references/schema.md",
+        "bytes": 1916,
+        "o200k": 525,
+        "cl100k": 692
+      },
+      {
+        "file": ".agents/skills/ux-design/references/research-methods.md",
+        "bytes": 2768,
+        "o200k": 729,
+        "cl100k": 898
+      },
+      {
+        "file": ".agents/skills/ux-design/references/task-flow.md",
+        "bytes": 1786,
+        "o200k": 461,
+        "cl100k": 625
+      },
+      {
+        "file": ".agents/skills/ux-design/references/ux-dimensions.md",
+        "bytes": 3651,
+        "o200k": 1044,
+        "cl100k": 1398
+      }
+    ]
+  },
+  "v112": {
+    "total": {
+      "bytes": 63064,
+      "o200k": 16910,
+      "cl100k": 22722
+    },
+    "allEntrypoints": {
+      "bytes": 9075,
+      "o200k": 2436,
+      "cl100k": 3223
+    },
+    "files": [
+      {
+        "file": "AGENTS.md",
+        "bytes": 1036,
+        "o200k": 295,
+        "cl100k": 366
+      },
+      {
+        "file": ".agents/skills/ui-audit/SKILL.md",
+        "bytes": 1484,
+        "o200k": 394,
+        "cl100k": 528
+      },
+      {
+        "file": ".agents/skills/ui-design/SKILL.md",
+        "bytes": 3494,
+        "o200k": 958,
+        "cl100k": 1267
+      },
+      {
+        "file": ".agents/skills/ui-design-system/SKILL.md",
+        "bytes": 1360,
+        "o200k": 346,
+        "cl100k": 467
+      },
+      {
+        "file": ".agents/skills/ux-design/SKILL.md",
+        "bytes": 1701,
+        "o200k": 443,
+        "cl100k": 595
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/interaction.md",
+        "bytes": 1537,
+        "o200k": 403,
+        "cl100k": 544
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/optimization.md",
+        "bytes": 3531,
+        "o200k": 907,
+        "cl100k": 1299
+      },
+      {
+        "file": ".agents/skills/ui-audit/references/visual.md",
+        "bytes": 1529,
+        "o200k": 416,
+        "cl100k": 589
+      },
+      {
+        "file": ".agents/skills/ui-design/references/imagery-sources.md",
+        "bytes": 1986,
+        "o200k": 533,
+        "cl100k": 648
+      },
+      {
+        "file": ".agents/skills/ui-design/references/imagery.md",
+        "bytes": 6162,
+        "o200k": 1695,
+        "cl100k": 2357
+      },
+      {
+        "file": ".agents/skills/ui-design/references/inspiration.md",
+        "bytes": 3284,
+        "o200k": 860,
+        "cl100k": 1201
+      },
+      {
+        "file": ".agents/skills/ui-design/references/interaction.md",
+        "bytes": 5000,
+        "o200k": 1298,
+        "cl100k": 1731
+      },
+      {
+        "file": ".agents/skills/ui-design/references/iteration.md",
+        "bytes": 6732,
+        "o200k": 1785,
+        "cl100k": 2460
+      },
+      {
+        "file": ".agents/skills/ui-design/references/layout.md",
+        "bytes": 1883,
+        "o200k": 475,
+        "cl100k": 662
+      },
+      {
+        "file": ".agents/skills/ui-design/references/spacing-sources.md",
+        "bytes": 1112,
+        "o200k": 304,
+        "cl100k": 349
+      },
+      {
+        "file": ".agents/skills/ui-design/references/spacing.md",
+        "bytes": 4394,
+        "o200k": 1290,
+        "cl100k": 1739
+      },
+      {
+        "file": ".agents/skills/ui-design/references/visual.md",
+        "bytes": 1155,
+        "o200k": 312,
+        "cl100k": 459
+      },
+      {
+        "file": ".agents/skills/ui-design-system/references/component-contract.md",
+        "bytes": 3903,
+        "o200k": 1026,
+        "cl100k": 1357
+      },
+      {
+        "file": ".agents/skills/ui-design-system/references/component-sources.md",
+        "bytes": 1660,
+        "o200k": 411,
+        "cl100k": 491
+      },
+      {
+        "file": ".agents/skills/ui-design-system/references/schema.md",
+        "bytes": 1916,
+        "o200k": 525,
+        "cl100k": 692
+      },
+      {
+        "file": ".agents/skills/ux-design/references/research-methods.md",
+        "bytes": 2768,
+        "o200k": 729,
+        "cl100k": 898
+      },
+      {
+        "file": ".agents/skills/ux-design/references/task-flow.md",
+        "bytes": 1786,
+        "o200k": 461,
+        "cl100k": 625
+      },
+      {
+        "file": ".agents/skills/ux-design/references/ux-dimensions.md",
+        "bytes": 3651,
+        "o200k": 1044,
+        "cl100k": 1398
+      }
+    ]
+  },
+  "routes": [
+    {
+      "name": "backend-only",
+      "v112": {
+        "bytes": 1036,
+        "o200k": 295,
+        "cl100k": 366
+      },
+      "v113": {
+        "bytes": 1036,
+        "o200k": 295,
+        "cl100k": 366
+      },
+      "reductionO200kPct": 0
+    },
+    {
+      "name": "ui-border-only",
+      "v112": {
+        "bytes": 8698,
+        "o200k": 2375,
+        "cl100k": 3209
+      },
+      "v113": {
+        "bytes": 8962,
+        "o200k": 2444,
+        "cl100k": 3292
+      },
+      "reductionO200kPct": -2.9
+    },
+    {
+      "name": "ui-extract-system",
+      "v112": {
+        "bytes": 4312,
+        "o200k": 1166,
+        "cl100k": 1525
+      },
+      "v113": {
+        "bytes": 4424,
+        "o200k": 1199,
+        "cl100k": 1565
+      },
+      "reductionO200kPct": -2.8
+    },
+    {
+      "name": "ui-spacing-only",
+      "v112": {
+        "bytes": 11937,
+        "o200k": 3353,
+        "cl100k": 4489
+      },
+      "v113": {
+        "bytes": 12201,
+        "o200k": 3422,
+        "cl100k": 4572
+      },
+      "reductionO200kPct": -2.1
+    },
+    {
+      "name": "ui-imagery-only",
+      "v112": {
+        "bytes": 14860,
+        "o200k": 4070,
+        "cl100k": 5566
+      },
+      "v113": {
+        "bytes": 15124,
+        "o200k": 4139,
+        "cl100k": 5649
+      },
+      "reductionO200kPct": -1.7
+    },
+    {
+      "name": "ui-component-contract",
+      "v112": {
+        "bytes": 11236,
+        "o200k": 2989,
+        "cl100k": 3954
+      },
+      "v113": {
+        "bytes": 11551,
+        "o200k": 3078,
+        "cl100k": 4063
+      },
+      "reductionO200kPct": -3
+    },
+    {
+      "name": "ux-only",
+      "v112": {
+        "bytes": 8174,
+        "o200k": 2243,
+        "cl100k": 2984
+      },
+      "v113": {
+        "bytes": 13368,
+        "o200k": 3608,
+        "cl100k": 4768
+      },
+      "reductionO200kPct": -60.9
+    },
+    {
+      "name": "ux-research",
+      "v112": {
+        "bytes": 10942,
+        "o200k": 2972,
+        "cl100k": 3882
+      },
+      "v113": {
+        "bytes": 16136,
+        "o200k": 4337,
+        "cl100k": 5666
+      },
+      "reductionO200kPct": -45.9
+    },
+    {
+      "name": "ui-audit-only",
+      "v112": {
+        "bytes": 9237,
+        "o200k": 2552,
+        "cl100k": 3425
+      },
+      "v113": {
+        "bytes": 14526,
+        "o200k": 3942,
+        "cl100k": 5246
+      },
+      "reductionO200kPct": -54.5
+    },
+    {
+      "name": "ui-new-page-reuse",
+      "v112": {
+        "bytes": 38096,
+        "o200k": 10344,
+        "cl100k": 14061
+      },
+      "v113": {
+        "bytes": 43554,
+        "o200k": 11778,
+        "cl100k": 15928
+      },
+      "reductionO200kPct": -13.9
+    },
+    {
+      "name": "ui-new-page-unvalidated-controls",
+      "v112": {
+        "bytes": 45275,
+        "o200k": 12241,
+        "cl100k": 16577
+      },
+      "v113": {
+        "bytes": 50845,
+        "o200k": 13708,
+        "cl100k": 18484
+      },
+      "reductionO200kPct": -12
+    },
+    {
+      "name": "ui-approved-design-standard-controls",
+      "v112": {
+        "bytes": 28244,
+        "o200k": 7626,
+        "cl100k": 10345
+      },
+      "v113": {
+        "bytes": 33735,
+        "o200k": 9066,
+        "cl100k": 12227
+      },
+      "reductionO200kPct": -18.9
+    },
+    {
+      "name": "iter-page-task",
+      "v112": {
+        "bytes": 26421,
+        "o200k": 7081,
+        "cl100k": 9514
+      },
+      "v113": {
+        "bytes": 32020,
+        "o200k": 8552,
+        "cl100k": 11428
+      },
+      "reductionO200kPct": -20.8
+    },
+    {
+      "name": "iter-cross-page-task",
+      "v112": {
+        "bytes": 26421,
+        "o200k": 7081,
+        "cl100k": 9514
+      },
+      "v113": {
+        "bytes": 32020,
+        "o200k": 8552,
+        "cl100k": 11428
+      },
+      "reductionO200kPct": -20.8
+    },
+    {
+      "name": "iter-shared-visual",
+      "v112": {
+        "bytes": 22230,
+        "o200k": 5935,
+        "cl100k": 8037
+      },
+      "v113": {
+        "bytes": 22747,
+        "o200k": 6074,
+        "cl100k": 8207
+      },
+      "reductionO200kPct": -2.3
+    },
+    {
+      "name": "ui-optimize-open-scope",
+      "v112": {
+        "bytes": 19500,
+        "o200k": 5244,
+        "cl100k": 7184
+      },
+      "v113": {
+        "bytes": 25022,
+        "o200k": 6696,
+        "cl100k": 9084
+      },
+      "reductionO200kPct": -27.7
+    },
+    {
+      "name": "ui-optimize-visual-material",
+      "v112": {
+        "bytes": 24868,
+        "o200k": 6782,
+        "cl100k": 9338
+      },
+      "v113": {
+        "bytes": 25304,
+        "o200k": 6900,
+        "cl100k": 9486
+      },
+      "reductionO200kPct": -1.7
+    },
+    {
+      "name": "ui-semantic-only",
+      "v112": null,
+      "v113": {
+        "bytes": 19814,
+        "o200k": 5239,
+        "cl100k": 7018
+      },
+      "reductionO200kPct": null
+    }
+  ]
+}

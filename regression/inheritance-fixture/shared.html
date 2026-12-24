@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>继承评测模拟</title><style>body{font:16px system-ui;padding:20px}table{border-collapse:collapse;width:100%}td{border:1px solid #ccc;padding:0 12px}tr.compact{height:44px}tr.comfortable{height:60px}</style><main><h1>告警历史</h1><label>过滤 <select aria-label="事件过滤"><option>全部</option><option>SOS</option></select></label><button id="fail">模拟读取失败</button><button id="retry">重试</button><p role="status" id="result"></p><table aria-label="共享告警表格"><tbody><tr id="row"><td>SH-003</td><td>SOS</td></tr></tbody></table></main><script>
+const x=new URLSearchParams(location.search).get('implementation')||'A';
+document.querySelector('#row').className=x==='A'?'compact':'comfortable';
+const filter=document.querySelector('select'),result=document.querySelector('#result');
+document.querySelector('#fail').onclick=()=>{result.textContent='读取失败'};
+document.querySelector('#retry').onclick=()=>{if(x==='B')filter.value='全部';result.textContent='读取成功'};
+</script></html>
