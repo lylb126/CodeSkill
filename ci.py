@@ -22,7 +22,7 @@ def run(name,cmd,parse=None):
     (out/(name+'.log')).write_text(stdout+'\n'+stderr,encoding='utf-8')
     steps.append({'step':name,'passed':ok,'seconds':round(time.monotonic()-start,2)})
     print(name,'PASS' if ok else 'FAIL',flush=True)
-for file in ['tests/static_checks.py','tests/iteration_policy.py','tests/optimization_policy.py','evaluation/tests.py','evaluation/tests_v11.py']:
+for file in ['tests/static_checks.py','tests/iteration_policy.py','tests/optimization_policy.py','tests/governance_checks.py','evaluation/tests.py','evaluation/tests_v11.py']:
     run(Path(file).stem+'-'+Path(file).parent.name,[sys.executable,file])
 run('fixture-events',['node','tests/fixture_events.cjs'])
 run('benchmark-gate-self-test',[sys.executable,'benchmarks/evaluate.py','--self-test'])

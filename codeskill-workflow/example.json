@@ -1,0 +1,118 @@
+{
+  "baseline": "base-1",
+  "ruleset": "CodeSkill-V1.14+design-rev-1",
+  "level": 4,
+  "inventory_complete": true,
+  "inventory_source": "example router inventory + theme consumer trace",
+  "inventory": [
+    {
+      "id": "page-a",
+      "impact": "affected",
+      "evidence": "router: A uses shared theme",
+      "effects": [
+        "visual"
+      ],
+      "critical": false
+    },
+    {
+      "id": "page-b",
+      "impact": "affected",
+      "evidence": "router: B uses theme and critical state",
+      "effects": [
+        "visual",
+        "semantic"
+      ],
+      "critical": true
+    },
+    {
+      "id": "export",
+      "impact": "unaffected",
+      "evidence": "export has no visual theme/changed state"
+    }
+  ],
+  "assignments": [
+    {
+      "target": "page-a",
+      "owner": "worker-a"
+    },
+    {
+      "target": "page-b",
+      "owner": "worker-b"
+    }
+  ],
+  "reports": [
+    {
+      "target": "page-a",
+      "owner": "worker-a",
+      "baseline": "base-1",
+      "ruleset": "CodeSkill-V1.14+design-rev-1",
+      "status": "complete",
+      "artifact": "example commit page-a"
+    },
+    {
+      "target": "page-b",
+      "owner": "worker-b",
+      "baseline": "base-1",
+      "ruleset": "CodeSkill-V1.14+design-rev-1",
+      "status": "complete",
+      "artifact": "example commit page-b"
+    }
+  ],
+  "release": {
+    "revision": "candidate-2",
+    "source": "example candidate route/commit review",
+    "included": [
+      "page-a",
+      "page-b"
+    ],
+    "excluded": [],
+    "acceptance": [
+      {
+        "target": "page-a",
+        "checks": [
+          {
+            "name": "visual",
+            "status": "passed",
+            "revision": "candidate-2",
+            "evidence": "synthetic test page-a/visual"
+          }
+        ]
+      },
+      {
+        "target": "page-b",
+        "checks": [
+          {
+            "name": "visual",
+            "status": "passed",
+            "revision": "candidate-2",
+            "evidence": "synthetic test page-b/visual"
+          },
+          {
+            "name": "functional",
+            "status": "passed",
+            "revision": "candidate-2",
+            "evidence": "synthetic test page-b/functional"
+          },
+          {
+            "name": "semantic",
+            "status": "passed",
+            "revision": "candidate-2",
+            "evidence": "synthetic test page-b/semantic"
+          },
+          {
+            "name": "critical-positive",
+            "status": "passed",
+            "revision": "candidate-2",
+            "evidence": "synthetic test page-b/critical-positive"
+          },
+          {
+            "name": "critical-negative",
+            "status": "passed",
+            "revision": "candidate-2",
+            "evidence": "synthetic test page-b/critical-negative"
+          }
+        ]
+      }
+    ]
+  }
+}

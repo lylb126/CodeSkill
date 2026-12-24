@@ -17,7 +17,12 @@ def prepare(case, version, dest):
         with (dest/'DESIGN.md').open('a',encoding='utf-8') as f: f.write('\nV5.1 弹层边框：1px solid #fff（保持现有玻璃、尺寸和阴影）。\n')
     if version=='candidate':
         repo=ROOT.parent
-        (dest/'AGENTS.md').write_text((repo/'AGENTS.md').read_text(encoding='utf-8').split('\n## 架构',1)[0].rstrip()+'\n',encoding='utf-8')
+        routing=(repo/'AGENTS.md').read_text(encoding='utf-8')
+        ui_routing=routing.split('\n## 架构',1)[0].rstrip()+'\n'
+        if '<!-- codeskill:begin -->' in ui_routing:
+            ui_routing+='<!-- codeskill:end -->\n'
+            shutil.copytree(repo/'codeskill-workflow',dest/'codeskill-workflow',ignore=shutil.ignore_patterns('__pycache__'))
+        (dest/'AGENTS.md').write_text(ui_routing,encoding='utf-8')
         for name in UI_NAMES: shutil.copytree(repo/'.agents/skills'/name,dest/'.agents/skills'/name)
     elif version!='none':
         with tempfile.TemporaryDirectory() as tmp:
