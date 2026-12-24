@@ -26,11 +26,19 @@ class Governance(unittest.TestCase):
     def status(self, stage="release"):
         return G.check_delivery(self.d, stage)["status"]
 
-    def test_four_skill_trees_unchanged(self):
+    def test_skill_change_scope_only_three_layout_and_interaction_refs(self):
         with zipfile.ZipFile(ROOT/"benchmarks/versions/UI-UX-Skill-V1.13-Test.zip") as z:
             expected = {n.removeprefix("UI-Skill-V1.13/"): z.read(n) for n in z.namelist() if "/.agents/skills/" in n and not n.endswith("/")}
         actual = {p.relative_to(ROOT).as_posix(): p.read_bytes() for n in G.NAMES for p in (ROOT/".agents/skills"/n).rglob("*") if p.is_file()}
-        self.assertEqual(actual, expected)
+        self.assertEqual(set(actual), set(expected))
+        changed={key for key in actual if actual[key]!=expected[key]}
+        self.assertEqual(changed, {".agents/skills/ui-design/references/interaction.md",
+                                   ".agents/skills/ui-audit/references/interaction.md",
+                                   ".agents/skills/ui-design/references/layout.md"})
+        self.assertIn("布局稳定契约".encode(), actual[".agents/skills/ui-design/references/interaction.md"])
+        self.assertIn("顶部水平居中".encode(), actual[".agents/skills/ui-design/references/interaction.md"])
+        self.assertIn("0→1→全选→取消".encode(), actual[".agents/skills/ui-audit/references/interaction.md"])
+        self.assertIn("短末页".encode(), actual[".agents/skills/ui-design/references/layout.md"])
 
     def test_local_route_does_not_load_workflow(self):
         cases = json.loads((ROOT/"tests/routing-cases.json").read_text())

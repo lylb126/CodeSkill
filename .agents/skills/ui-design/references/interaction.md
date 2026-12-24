@@ -7,7 +7,7 @@
 
 ## 载体决策（设计阶段）
 - **内嵌**：当前任务需要持续看到、比较的数据/状态、局部错误或可立即处理的反馈，置于关联内容附近。
-- **提醒**：操作完成等短暂非关键反馈适合非阻塞短提示；需处理、可能错过或涉及关键安全的事件必须有持久可查询的记录/入口，不用短时 Toast 作为唯一表达。提醒合并同类重复事件且保留可追踪性。
+- **提醒**：操作完成等短暂非关键反馈适合非阻塞短提示；需处理、可能错过或涉及关键安全的事件必须有持久可查询的记录/入口，不用短时 Toast 作为唯一表达。提醒合并同类重复事件且保留可追踪性。非表单瞬时操作反馈默认在视口顶部水平居中的统一非阻塞悬浮层呈现，遵守安全区、层级、去重/队列与减弱动效，不遮挡主操作；既有批准的布局可保留有据例外。字段错误、持续业务状态及确认决策保持原有语义载体。
 - **弹窗**：只有必须在当前任务继续前作决定、明确需要注意或输入少量必要信息时，才考虑模态阻塞；避免用于普通阅读和频繁实时更新。焦点限制、键盘退出和返回触发点必须设计；关键告警是否阻塞须按实际操作风险选择，不能每次自动弹窗。
 - **抽屉/非模态详情**：需要保留原列表/图表上下文并可反复查看详情或完成轻量编辑；窄屏可有清晰返回路径的独立视图。
 - **卡片**：独立、可复用、具备完整语义的任务/对象/摘要适用；若内容要纵向扫读、横向比较或连续叙述，考虑列表、表格或无容器分组，不给每个元素套卡片。
@@ -17,6 +17,7 @@
 
 ## 操作与界面载体
 使用 UX 任务契约中的操作对象、归属、风险和路径。全局动作放对应全局入口；页面级搜索/筛选和事务命令分组；区域或单对象动作就近；批量动作明确选中数量，选择后才显示；低频/高风险按实际后果安排次级或危险操作。主操作明显，一页多任务可有独立动作组，不能全做主 CTA。
+**布局稳定契约（设计时确定）：** 同一数据、视口和布局模式下，单选/全选/取消、批量操作栏、Toast、非表单提示的出现/消失不能改变原内容卡片、表格、分页、相邻区域尺寸/位置或无故滚动。快捷/批量命令不是通知：按 Apple HIG 的上下文工具栏/菜单，将常用命令放在相应对象或区域的固定尺寸工具位（选择状态切换、明确数量；低频入菜单，窄屏溢出菜单）；不采用全局顶部提示层。避免遮挡和挤动正文。确需内容变化、展开或响应式重排才允许有意义的尺寸变化，并记录预期。
 ## 动效设计表（关键交互，非每个 DOM 元素）
 | 用户动作 / 事件 | 目的 | 对象/起止状态与方向 | 时长/缓动规则 | 中断、反馈、降级 |
 |---|---|---|---|---|
@@ -25,4 +26,4 @@
 | 点位→详情（示例） | 让用户理解选中对象与空间位置 | 选中同步高亮，地图平移/详情过渡 | 相对较长但不等待动画才能操作，目标设备实测 | 快速选择新对象必须中断旧过渡；未知位置不自动移动至假的位置 |
 | 后台提交/加载 | 状态可理解、避免重复操作 | pending→success/error，必要时进度/文案 | 真实响应驱动，不用固定动画制造成功 | 超时、失败、可重试、保留已输入内容 |
 优先功能性（productive）动效处理频繁工作；表现性（expressive）仅少数有意义场景。与项目视觉语言、平台和任务频率匹配，禁止把统一数值套到每个控件。记录实际曲线、时长、属性、触发和结束条件；可复用已有 Token。无真实设计依据时用候选范围并实测，不当作通用规范。关键状态反馈和操作不可等待动效结束；测试多次触发、退出、取消、切换选择、低性能以及 prefers-reduced-motion。验证真实视频/逐帧或浏览器状态证据而非静态截图。
-参考：[IBM Carbon Motion](https://github.com/carbon-design-system/carbon/tree/main/packages/motion) 的动效语义和 Token；[Primer ActionBar](https://primer-docs-preview.github.com/product/components/action-bar/guidelines/) 的动作分组及主次；[W3C APG](https://github.com/w3c/aria-practices/blob/main/content/practices/keyboard-interface/keyboard-interface-practice.html) 的键盘交互。只吸收原则，不强制安装库。
+参考：[Apple HIG Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)、[Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)（按选择范围组织命令，区别操作工具与通知）；[IBM Carbon Motion](https://github.com/carbon-design-system/carbon/tree/main/packages/motion) 的动效语义和 Token；[Primer ActionBar](https://primer-docs-preview.github.com/product/components/action-bar/guidelines/) 的动作分组及主次；[W3C APG](https://github.com/w3c/aria-practices/blob/main/content/practices/keyboard-interface/keyboard-interface-practice.html) 的键盘交互。只吸收原则，不强制安装库。
