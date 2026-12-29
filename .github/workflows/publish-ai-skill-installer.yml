@@ -4,12 +4,6 @@ on:
   push:
     tags:
       - "ai-skill-installer-v*"
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Optional package tag (for example ai-skill-installer-v0.1.0)"
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -41,4 +35,4 @@ jobs:
       - name: Inspect package contents
         run: npm pack --dry-run
       - name: Publish to npm with provenance
-        run: npm publish --access public
+        run: npm publish --provenance --access public
