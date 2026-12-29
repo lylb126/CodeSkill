@@ -1,0 +1,24 @@
+{
+  "review_mode": "unknown",
+  "issues": [
+    {
+      "id": "",
+      "shot_id": "",
+      "start_frame": null,
+      "end_frame_exclusive": null,
+      "severity": "",
+      "dimension": "",
+      "evidence": "",
+      "expected": "",
+      "repair": "",
+      "retest": "pending"
+    }
+  ],
+  "unobserved_dimensions": [],
+  "scores": {},
+  "budget": {
+    "max_rounds": 3,
+    "actual_tokens": null,
+    "actual_cost": null
+  }
+}

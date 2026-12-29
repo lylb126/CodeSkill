@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "astra-launch-research",
+      "title": "GPT-6.3 Astra 发布视频研究线索",
+      "status": "unverified",
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://github.com/heygen-com/hyperframes"
+      ],
+      "observed_ranges": [],
+      "note": "来自前轮讨论，尚未重新核实链接或逐帧观看；不得作为已验证案例。"
+    }
+  ]
+}
