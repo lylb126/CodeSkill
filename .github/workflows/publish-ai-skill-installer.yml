@@ -24,10 +24,17 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "22"
+          node-version: "22.14.0"
           registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: packages/ai-skill-installer/package-lock.json
+      - name: Set up npm Trusted Publishing CLI
+        run: |
+          npm install --global npm@11.5.1
+          node --version
+          npm --version
+          node -e "const [major, minor, patch] = process.versions.node.split('.').map(Number); if (major < 22 || (major === 22 && minor < 14)) process.exit(1)"
+          npm --version | awk -F. '{ if ($1 < 11 || ($1 == 11 && $2 < 5)) exit 1 }'
       - name: Install dependencies
         run: npm ci --ignore-scripts
       - name: Run installer self-test
