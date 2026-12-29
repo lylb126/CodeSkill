@@ -37,6 +37,6 @@ npm pack --dry-run
 
 发布由 CodeSkill 仓库的 GitHub Actions 负责，不在本地保存 npm 凭据：
 
-1. 在 npm 包设置中配置 Trusted Publisher，绑定仓库 `lylb126/CodeSkill` 与工作流 `.github/workflows/publish-ai-skill-installer.yml`。
+1. 在 npm 包设置中配置 Trusted Publisher，绑定仓库 `lylb126/CodeSkill` 与工作流文件名 `publish-ai-skill-installer.yml`（文件实际位于 `.github/workflows/`）。
 2. 修改 `version`，提交并创建 `ai-skill-installer-v<version>` 标签。
 3. Actions 通过自测和 `npm pack --dry-run` 后，使用 OIDC 发布并生成 provenance。
