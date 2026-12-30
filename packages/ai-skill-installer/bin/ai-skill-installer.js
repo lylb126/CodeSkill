@@ -136,6 +136,12 @@ function selfTest() {
     const second = install({ target: tmp, only: ['codeskill'], force: false, dryRun: false });
     if (!second.conflicts.includes('AGENTS.md')) throw new Error('Conflict not detected');
     if (!fs.readFileSync(path.join(tmp, 'AGENTS.md')).equals(Buffer.from('# existing project rules\n'))) throw new Error('Conflict was overwritten');
+    const dryRunTarget = path.join(tmp, 'dry-run-target');
+    install({ target: dryRunTarget, only: ['codeskill'], force: false, dryRun: true });
+    if (fs.existsSync(dryRunTarget)) throw new Error('Dry-run created target directory');
+    const forced = install({ target: tmp, only: ['codeskill'], force: true, dryRun: false });
+    if (!forced.conflicts.includes('AGENTS.md')) throw new Error('Force conflict was not reported');
+    if (!sameFile(path.join(SOURCES.codeskill, 'AGENTS.md'), path.join(tmp, 'AGENTS.md'))) throw new Error('Force mode did not replace AGENTS.md');
     process.exitCode = 0;
     console.log('Self-test passed.');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
