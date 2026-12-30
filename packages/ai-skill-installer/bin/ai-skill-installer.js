@@ -11,7 +11,7 @@ const SOURCES = {
 };
 
 function usage() {
-  console.log(`Usage:
+  console.log(\`Usage:
   npx ai-skill-installer [init] [options]
 
 Options:
@@ -23,7 +23,7 @@ Options:
   --help               Show this help
 
 The installer preserves existing files by default. Conflicts are reported and
-must be resolved explicitly with --force or manually.`);
+must be resolved explicitly with --force or manually.\`);
 }
 
 function parseArgs(argv) {
@@ -37,7 +37,7 @@ function parseArgs(argv) {
     else if (arg === '--target') out.target = argv[++i] || '';
     else if (arg === '--only') out.only = (argv[++i] || '').split(',').map(x => x.trim()).filter(Boolean);
     else if (arg === 'init') out.init = true;
-    else throw new Error(`Unknown argument: ${arg}`);
+    else throw new Error(\`Unknown argument: \${arg}\`);
   }
   return out;
 }
@@ -90,27 +90,34 @@ function copyTree(source, target, state) {
 function install(options) {
   const project = path.resolve(options.target || process.cwd());
   const state = { project, force: options.force, dryRun: options.dryRun, written: 0, unchanged: 0, conflicts: [] };
-  fs.mkdirSync(project, { recursive: true });
+  if (!options.dryRun) fs.mkdirSync(project, { recursive: true });
   const selected = options.only.length ? options.only : ['codeskill', 'videoskill'];
   for (const name of selected) {
-    if (!SOURCES[name]) throw new Error(`Unknown skill set: ${name}`);
+    if (!SOURCES[name]) throw new Error(\`Unknown skill set: \${name}\`);
   }
   for (const name of selected) copyTree(SOURCES[name], project, state);
   if (selected.includes('codeskill')) {
     const targetAgents = path.join(project, 'AGENTS.md');
     const sourceAgents = path.join(SOURCES.codeskill, 'AGENTS.md');
     if (!fs.existsSync(targetAgents)) {
-      if (!state.dryRun) fs.copyFileSync(sourceAgents, targetAgents);
+      if (!state.dryRun) {
+        fs.mkdirSync(path.dirname(targetAgents), { recursive: true });
+        fs.copyFileSync(sourceAgents, targetAgents);
+      }
       state.written += 1;
     } else if (!sameFile(sourceAgents, targetAgents)) {
       state.conflicts.push('AGENTS.md');
+      if (state.force) {
+        if (!state.dryRun) fs.copyFileSync(sourceAgents, targetAgents);
+        state.written += 1;
+      }
     } else state.unchanged += 1;
   }
-  console.log(`${options.dryRun ? '[dry-run] ' : ''}Skill sets: ${selected.join(', ')}`);
-  console.log(`Written: ${state.written}; unchanged: ${state.unchanged}; conflicts: ${state.conflicts.length}`);
+  console.log(\`\${options.dryRun ? '[dry-run] ' : ''}Skill sets: \${selected.join(', ')}\`);
+  console.log(\`Written: \${state.written}; unchanged: \${state.unchanged}; conflicts: \${state.conflicts.length}\`);
   if (state.conflicts.length) {
-    console.error('Conflicts (preserved):');
-    for (const file of state.conflicts) console.error(`  - ${file}`);
+    console.error('Conflicts:');
+    for (const file of state.conflicts) console.error(\`  - \${file}\`);
     console.error(options.force ? 'Force mode replaced conflicting files.' : 'Re-run with --force only after reviewing these files.');
     if (!options.force) process.exitCode = 2;
   }
@@ -140,6 +147,6 @@ try {
   if (options.selfTest) selfTest();
   else install(options);
 } catch (error) {
-  console.error(`Error: ${error.message}`);
+  console.error(\`Error: \${error.message}\`);
   process.exitCode = 1;
 }
