@@ -1,0 +1,40 @@
+{
+  "fps": null,
+  "duration_seconds": null,
+  "shots": [
+    {
+      "id": "S01",
+      "start_frame": null,
+      "end_frame_exclusive": null,
+      "purpose": "",
+      "reference": [],
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "motion": "",
+      "transition": "",
+      "audio": "",
+      "subtitle": "",
+      "assets": [],
+      "acceptance": [],
+      "new_information": "",
+      "visual_evidence": "",
+      "link_from_previous": "",
+      "motivation_to_next": "",
+      "segments": [
+        {
+          "start_frame": null,
+          "end_frame_exclusive": null,
+          "kind": "progress",
+          "purpose": "",
+          "observable_change": "",
+          "hold_justification": "",
+          "long_hold_review": "",
+          "long_hold_evidence": "",
+          "long_progress_review": "",
+          "long_progress_evidence": ""
+        }
+      ]
+    }
+  ]
+}

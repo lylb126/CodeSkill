@@ -1,0 +1,45 @@
+name: Publish unified Skill installer
+
+on:
+  push:
+    tags:
+      - "ai-skill-installer-v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/ai-skill-installer
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.14.0"
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: packages/ai-skill-installer/package-lock.json
+      - name: Set up npm Trusted Publishing CLI
+        run: |
+          npm install --global npm@11.5.1
+          node --version
+          npm --version
+          node -e "const [major, minor, patch] = process.versions.node.split('.').map(Number); if (major < 22 || (major === 22 && minor < 14)) process.exit(1)"
+          npm --version | awk -F. '{ if ($1 < 11 || ($1 == 11 && $2 < 5)) exit 1 }'
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Run installer self-test
+        run: npm run check
+      - name: Inspect package contents
+        run: npm pack --dry-run
+      - name: Publish to npm with provenance
+        run: npm publish --provenance --access public

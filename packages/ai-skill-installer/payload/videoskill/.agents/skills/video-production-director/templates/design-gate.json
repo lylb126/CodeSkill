@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "max_duration_seconds": null,
+    "long_hold_review_frames": null,
+    "threshold_rationale": "",
+    "planned_audio": "none",
+    "long_progress_review_frames": null
+  },
+  "plan": {
+    "story_continuity": {
+      "status": "unreviewed",
+      "evidence": ""
+    },
+    "pacing_budget": {
+      "status": "unreviewed",
+      "evidence": ""
+    },
+    "video_language": {
+      "status": "unreviewed",
+      "evidence": ""
+    },
+    "speech_visual_design": {
+      "status": "unreviewed",
+      "evidence": ""
+    }
+  },
+  "animatic": {
+    "artifact": "",
+    "duration_seconds": null,
+    "continuous_playback_observed": false,
+    "reviewer": "",
+    "story_continuity": {
+      "status": "unreviewed",
+      "evidence": ""
+    },
+    "pacing_budget": {
+      "status": "unreviewed",
+      "evidence": ""
+    },
+    "video_language": {
+      "status": "unreviewed",
+      "evidence": ""
+    },
+    "speech_visual_design": {
+      "status": "unreviewed",
+      "evidence": ""
+    }
+  }
+}

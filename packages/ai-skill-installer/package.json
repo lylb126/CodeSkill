@@ -1,0 +1,35 @@
+{
+  "name": "ai-skill-installer",
+  "version": "0.1.0",
+  "description": "Install CodeSkill, UI/UX Skills, and VideoSkill into an Agent Skills project.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "ai-skill-installer": "bin/ai-skill-installer.js"
+  },
+  "files": [
+    "bin",
+    "payload",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node bin/ai-skill-installer.js --self-test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lylb126/CodeSkill.git",
+    "directory": "packages/ai-skill-installer"
+  },
+  "bugs": {
+    "url": "https://github.com/lylb126/CodeSkill/issues"
+  },
+  "homepage": "https://github.com/lylb126/CodeSkill/tree/main/packages/ai-skill-installer",
+  "publishConfig": {
+    "access": "public"
+  }
+}
